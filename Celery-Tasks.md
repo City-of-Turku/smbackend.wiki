@@ -1,29 +1,45 @@
 ### Conventions used
-The name of the task (registered) is marked as **bold**. 
-e.g. **smbackend_turku.tasks.import_mds_data** is the register task name.
+The name of the task (registered) is marked as _italic_ and commands as **bold**. 
+e.g. _smbackend_turku.tasks.import_mds_data_ is the register task name.
 ![smbackend_turku.tasks.import_mds_data](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/task_registered.PNG) 
 
 ### Tasks
 To create a new task go to the admin page and create a new Periodic Task.
-The results of the task can be monitored under the results.
+
+![Add periodic task](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/add_periodic_task.PNG)
+
+The results of the task can be monitored under the results.   
+![Task results](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/celery_results.PNG)
 
 
 
 ## List of task to set up
+* Index Search Column
 * MDS Data
 
 
 ### What should be set for every Task.
-* Name
-* Task (registered)
+* Name, descriptive name of the task
+* Task (registered), this is the name of task that is registered to Celery.
 * Crontab or Interval Schedule
 * Start Datetime
+Optionally:
+* Arguments 
+* Setting the task to **ONE-OFF TASK*
+### Manually running task.
+![manually run task](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/manually_run_task.PNG)
+1. Select the task
+2. Choose **Run selected tasks**
+3. Press the button tun run the task
+After the Task has finished, the result can be found under task results.
 
-## turku_services_importer
 
 ### Index Search Columns
+This task indexes the search columns and must be run after the addresses have been imported and after initial MDS data import.
 
-### MDS data
+## Periodic task
+
+### Import MDS data
 It imports the Services, ServiceNodes, Units and Accessability data. 
 
 ![mds_data setup](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/mds_data.PNG)  
@@ -34,6 +50,6 @@ If MDS_data is imported the first time into a empty database the Index Search Co
 
 ### Addresses
 Addresses should be imported ~3 times in a years
-There are three different address importers.
+There are three different address importers and they Must be imported in the following order.
 1. addresses, this import addresses from the WFS server hosted by Turku.
 2. enr
