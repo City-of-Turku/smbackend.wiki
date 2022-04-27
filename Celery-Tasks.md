@@ -16,6 +16,8 @@ The results of the task can be monitored under the results.
 ## List of tasks to set up
 * Index Search Column
 * Import MDS Data
+* Addresses
+* Eco-counter
 
 
 ### What should be set for every Task.
@@ -50,9 +52,21 @@ MDS data should be imported once a da,y add the following crontab.
 If MDS_data is imported the first time into a empty database the Index Search Columns task must be run.
 
 ### Addresses
-Addresses should be imported ~3 times in a years
+Addresses should be imported ~3 times in a year. 
 There are three different registered tasks for address importing and they Must be imported in the following order.
 1. _smbackend_turku.tasks.import_addresses_, this import addresses from the WFS server hosted by Turku. The data contains addresses of Kaarina and Turku.
-2. _smbackend_turku.tasks.import_enriched_addresses_, this enriches the addresses imported from the WFS server, i.e. Kaarina and Turku
+2. _smbackend_turku.tasks.import_enriched_addresses_, this enriches the addresses imported from the WFS server, i.e. Kaarina and Turku. This can me set to run 1h after the first address importer.
 3. _smbackend_turku.tasks.import_geo_search_addresses_, this imports the addresses of Southwest Finland, not these task might run for 8-12h.
 4. Finally set up a task with _smbackend_turku.tasks.import_index_search_columns_ as registered task that is run after the address importers
+
+
+### Eco-counter
+
+
+### Culture Routes
+
+
+### Bicycle Stands
+
+
+### IoT-Data
