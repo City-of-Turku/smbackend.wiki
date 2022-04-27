@@ -43,13 +43,13 @@ This task indexes the search columns and must be run after the addresses have be
 It imports the Services, ServiceNodes, Units and Accessability data. 
 
 ![mds_data setup](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/mds_data.PNG)  
-MDS data should be imported once a day add to following crontab.
+MDS data should be imported once a da,y add the following crontab.
 ![Once a day at 1 a.m.](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/crontab_once_a_day_at_1_am.PNG)
 
 If MDS_data is imported the first time into a empty database the Index Search Columns task must be run.
 
 ### Addresses
 Addresses should be imported ~3 times in a years
-There are three different address importers and they Must be imported in the following order.
-1. addresses, this import addresses from the WFS server hosted by Turku.
-2. enr
+There are three different registered tasks for address importing and they Must be imported in the following order.
+1. _smbackend_turku.tasks.import_addresses_, this import addresses from the WFS server hosted by Turku. The data contains addresses of Kaarina and Turku.
+2. _smbackend_turku.tasks.import_enriched_addresses_, this enrhices the addresses 
