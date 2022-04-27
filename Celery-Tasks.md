@@ -13,9 +13,9 @@ The results of the task can be monitored under the results.
 
 
 
-## List of task to set up
+## List of tasks to set up
 * Index Search Column
-* MDS Data
+* Import MDS Data
 
 
 ### What should be set for every Task.
@@ -26,6 +26,7 @@ The results of the task can be monitored under the results.
 Optionally:
 * Arguments 
 * Setting the task to **ONE-OFF TASK*
+
 ### Manually running task.
 ![manually run task](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/manually_run_task.PNG)
 1. Select the task
@@ -34,12 +35,12 @@ Optionally:
 After the Task has finished, the result can be found under task results.
 
 
-### Index Search Columns
+### Index Search Columns, _smbackend_turku.tasks.import_index_search_columns_ 
 This task indexes the search columns and must be run after the addresses have been imported and after initial MDS data import.
 
 ## Periodic task
 
-### Import MDS data
+### Import MDS data, _smbackend_turku.tasks.import_mds_data_ 
 It imports the Services, ServiceNodes, Units and Accessability data. 
 
 ![mds_data setup](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/mds_data.PNG)  
@@ -52,4 +53,6 @@ If MDS_data is imported the first time into a empty database the Index Search Co
 Addresses should be imported ~3 times in a years
 There are three different registered tasks for address importing and they Must be imported in the following order.
 1. _smbackend_turku.tasks.import_addresses_, this import addresses from the WFS server hosted by Turku. The data contains addresses of Kaarina and Turku.
-2. _smbackend_turku.tasks.import_enriched_addresses_, this enrhices the addresses 
+2. _smbackend_turku.tasks.import_enriched_addresses_, this enriches the addresses imported from the WFS server, i.e. Kaarina and Turku
+3. _smbackend_turku.tasks.import_geo_search_addresses_, this imports the addresses of Southwest Finland, not these task might run for 8-12h.
+4. Finally set up a task with _smbackend_turku.tasks.import_index_search_columns_ as registered task that is run after the address importers
