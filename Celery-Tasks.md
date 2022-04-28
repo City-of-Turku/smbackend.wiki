@@ -29,13 +29,15 @@ If the database is empty, all the task should be configured and then run manuall
 ### What should be set for every Task.
 * Name, descriptive name of the task
 * Task (registered), this is the name of task that is registered to Celery.
-* Crontab or Interval Schedule
+* Crontab or Interval Schedule, **Note** Avoid scheduling tasks concurrently.
 * Start Datetime
 
 Optionally:
 * Arguments 
 * Setting the task to One-off task, e.g. will only be run once. 
 
+
+ 
 ![One-off task](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/one-off-task.PNG)
 
 ### Manually running tasks.
@@ -71,6 +73,9 @@ If MDS_data is imported the first time into a empty database the Index Search Co
 
 ### Addresses
 Addresses should be imported ~3-4 times in a year. 
+e.g. At 22:00 on day-of-month 4 in January, May, and September.
+
+![three times in a year](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/three_time_in_year.PNG)
 
 #### All addresses, _smbackend_turku.tasks.import_addresses_
 This imports all the addresses in Southwest Finland and indexes search columns, note the import might take 8-10hours.
@@ -95,6 +100,10 @@ The Interval Schedule should be set every hour.
 
 
 ### Culture Routes, _mobility_data.tasks.import_culture_routes_
+Configure the culture routes to be imported once a month.
+e.g. At 02:00 on day-of-month 3
+
+![once a month](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/once_a_month.PNG)
 
 
 ### Bicycle Stands
