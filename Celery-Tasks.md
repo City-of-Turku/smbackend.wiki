@@ -1,4 +1,4 @@
-### Conventions used
+### Convention used
 The name of the task (registered) is marked as _italic_. 
 e.g. _smbackend_turku.tasks.import_mds_data_ is the register task name.
 ![smbackend_turku.tasks.import_mds_data](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/task_registered.PNG) 
@@ -23,6 +23,7 @@ The results of the task can be monitored under the results.
 * Bicycle stands
 * Gas Filling Stations
 * IoT Data
+If the database is empty, all the task should be configured and then run manually to populate the database.
 
 
 ### What should be set for every Task.
@@ -33,7 +34,9 @@ The results of the task can be monitored under the results.
 
 Optionally:
 * Arguments 
-* Setting the task to **ONE-OFF TASK*
+* Setting the task to One-off task, e.g. will only be run once. 
+
+![One-off task](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/one-off-task.PNG)
 
 ### Manually running tasks.
 ![manually run task](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/manually_run_task.PNG)
@@ -41,19 +44,27 @@ Optionally:
 2. Choose **Run selected tasks**
 3. Press the button tun run the task
 After the Task has finished, the result can be found under task results.
+
 ## One-off tasks
-### Municipalities
 
 ### Index Search Columns, _smbackend_turku.tasks.import_index_search_columns_ 
-This task indexes the search columns and must be run after the addresses have been imported and after initial MDS data import.
+Configure the task a one-off task and run it manually when needed. This task indexes the search columns and must be run after the first time the registered task smbackend_turku.tasks.import_mds_data_is run. It can also be used if the search columns need to be indexed for some reason.
+The search uses the search columns when searching data, if they are empty or outdatet the search results will be faulty, most of the importers updates the search columns automatically.
 
-## Periodic task
+## Periodic tasks
+
+### Municipalities, _smbackend_turku.tasks.geo_import_municipalities_
+Configure the task and run it manually before setting up other task, as they depend on the data imported.
+This task should be configured as a periodic task to be run once a year.
+e.g. At 01:00 on day-of-month 2 in January.
+
+![once a year](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/once_a_year.PNG)
 
 ### Import MDS data, _smbackend_turku.tasks.import_mds_data_ 
 It imports the Services, ServiceNodes, Units and Accessability data. 
 
 ![mds_data setup](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/mds_data.PNG)  
-MDS data should be imported once a da,y add the following crontab.
+MDS data should be imported once a day add the following crontab schedule.
 ![Once a day at 1 a.m.](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/crontab_once_a_day_at_1_am.PNG)
 
 If MDS_data is imported the first time into a empty database the Index Search Columns task must be run.
@@ -61,26 +72,29 @@ If MDS_data is imported the first time into a empty database the Index Search Co
 ### Addresses
 Addresses should be imported ~3-4 times in a year. 
 
-#### All addresses, _smbackend_turku.tasks.import_addresses
+#### All addresses, _smbackend_turku.tasks.import_addresses_
 This imports all the addresses in Southwest Finland and indexes search columns, note the import might take 8-10hours.
 
 #### Separately importing addresses
 There are three different registered tasks for address importing and the they should be imported in the following order.
 1. _smbackend_turku.tasks.import_addresses_, this import addresses from the WFS server hosted by Turku. The data contains addresses of Kaarina and Turku.
 2. _smbackend_turku.tasks.import_enriched_addresses_, this enriches the addresses imported from the WFS server, i.e. Kaarina and Turku. This can me set to run 1h after the first address importer.
-3. _smbackend_turku.tasks.import_geo_search_addresses_, this imports the addresses of Southwest Finland, except for Turku and Kaarina, note this task might run for 8-12h.
-4. Finally set up a task with _smbackend_turku.tasks.import_index_search_columns_ as registered task that is run after the address importers
+3. _smbackend_turku.tasks.import_geo_search_addresses_, this imports the addresses of Southwest Finland, except for Turku and Kaarina, note this task might run for 7-9h.
+4. Finally manually run the task with registered task _smbackend_turku.tasks.import_index_search_columns_ to update the search columns
 
 
-### Eco-counter, _eco_counter.tasks.import_eco_counter_
-#### Initial
-Before starting hourly imports, a one-off task must be run, this can be done manually. The task can also be used afterwards if the eco-counters hourly importer for some reason gets stuck etc. 
-The task should be configured as a One-off Task.
+### Eco-counter
+#### Initial, _eco_counter.tasks.initial_import_eco_counter_
+Before starting hourly imports, a one-off task must be run, this can be done manually. The task can also be used afterwards if the eco-counters hourly importer for some reason gets stuck etc. The task should be configured as a One-off Task.
 
-#### Hourly 
+#### Hourly, _eco_counter.tasks.import_eco_counter_
+The Interval Schedule should be set every hour.
+
+![every hour](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/every_hour.PNG)
 
 
-### Culture Routes
+
+### Culture Routes, _mobility_data.tasks.import_culture_routes_
 
 
 ### Bicycle Stands
