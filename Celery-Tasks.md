@@ -53,13 +53,13 @@ After the Task has finished, the result can be found under task results.
 ## One-off tasks
 
 ### Index Search Columns, _smbackend_turku.tasks.import_index_search_columns_ 
-Configure the task a one-off task and run it manually when needed. This task indexes the search columns and must be run after the first time the registered task _smbackend_turku.tasks.import_mds_data_ is run. It can also be used if the search columns needs to be indexed for some reason.
+Configure the task as one-off task and run it manually when needed. This task indexes the search columns and must be run after the first time the registered task _smbackend_turku.tasks.import_mds_data_ is run. It can also be used if the search columns needs to be indexed for some reason.
 The search uses the search columns when searching data, if they are empty or outdated the search results will be faulty, most of the importers updates the search columns automatically.
 
 ## Periodic tasks
 
 ### Municipalities, _smbackend_turku.tasks.geo_import_municipalities_
-Configure the task and run it manually before setting up other task, as they depend on the data imported.
+Configure the task and run it manually before setting up other tasks, as they depend on the data imported.
 This task should be configured as a periodic task to be run once a year.
 e.g. At 01:00 on day-of-month 2 in January.
 
@@ -69,7 +69,7 @@ e.g. At 01:00 on day-of-month 2 in January.
 It imports the Services, ServiceNodes, Units and Accessability data. 
 
 ![mds_data setup](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/mds_data.PNG)  
-MDS data should be imported once a day add the following crontab schedule.
+MDS data should be imported once a day, add the following crontab schedule.
 ![Once a day at 1 a.m.](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/crontab_once_a_day_at_1_am.PNG)
 
 If MDS_data is imported the first time into a empty database the _smbackend_turku.tasks.import_index_search_columns_ task must be run afterwards.
@@ -93,7 +93,7 @@ There are three different registered tasks for address importing and the they sh
 
 ### Eco-counter
 #### Initial, _eco_counter.tasks.initial_import_eco_counter_
-Before starting hourly imports, a one-off task must be run, this can be done manually. The task can also be used afterwards if the eco-counters hourly importer for some reason gets stuck etc. The task should be configured as a One-off Task.
+Before starting hourly imports, a one-off task must be run, this can be done manually. The task can also be used afterwards, if the eco-counters hourly importer for some reason gets stuck etc. The task should be configured as a One-off Task.
 
 #### Hourly, _eco_counter.tasks.import_eco_counter_
 The Interval Schedule should be set every hour.
@@ -116,7 +116,7 @@ Schedule to be imported once a month.
 Schedule to be imported ~3 times a year.
 
 ### IoT-Data, _iot.tasks.import_iot_data_
-Create a task for every IoT-data source. The scheduling depends on how often the source data is updated and what is reasonable to keep the data up to date. Every task needs the three letter name of the IoT-data source to be added to the arguments.
+Create a task for every IoT data source. The scheduling depends on how often the source data is updated and what is reasonable to keep the data up to date. Every task needs the three letter name of the IoT data source to be added to the arguments.
 e.g. we add a IoT-data source with the three letter name R24. Note the quotes surrounding the name(R24).
 
 ![arguments](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/args_example.PNG)
