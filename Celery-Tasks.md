@@ -1,10 +1,10 @@
 ### Convention used
 The name of the task (registered) is marked as _italic_. 
-e.g. _smbackend_turku.tasks.import_mds_data_ is the register task name.
+e.g. _smbackend_turku.tasks.import_mds_data_ is the register task name of the task that import MDS data.
 ![smbackend_turku.tasks.import_mds_data](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/task_registered.PNG) 
 
 ### Tasks
-To create a new task go to the admin page and create a new Periodic Task.
+To create a new task go to the admin page and create a new Periodic Task. It is possible to edit, disable, enable or delete the task afterwards.
 
 ![Add periodic task](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/add_periodic_task.PNG)
 
@@ -100,13 +100,21 @@ The Interval Schedule should be set every hour.
 
 
 ### Culture Routes, _mobility_data.tasks.import_culture_routes_
-Configure the culture routes to be imported once a month.
+Schedule the culture routes to be imported once a month.
 e.g. At 02:00 on day-of-month 3
 
 ![once a month](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/once_a_month.PNG)
 
 
-### Bicycle Stands
+### Bicycle Stands, _smbackend_turku.tasks.import_bicycle_stands_
+Schedule to be imported once a month.
 
+### Gas Filling Stations, 
+Schedule to be imported ~3 times a year.
 
 ### IoT-Data
+Create a task for every IoT-data source. The scheduling depends on how often the source data is updated and what is reasonable to keep the data up to date. Every task needs the three letter name of the IoT-data source to be added to the arguments.
+e.g. we add a IoT-data source with the three letter name R24. Note the quotes surrounding the name(R24).
+
+![arguments](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/args_example.PNG)
+
