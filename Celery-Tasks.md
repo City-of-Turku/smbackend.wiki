@@ -4,7 +4,9 @@ e.g. _smbackend_turku.tasks.import_mds_data_ is the register task name of the ta
 
 ![smbackend_turku.tasks.import_mds_data](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/task_registered.PNG) 
 
-### Tasks
+## Tasks
+
+### About
 To create a new task go to the admin page and create a new Periodic Task. It is possible to edit, disable, enable or delete the task afterwards.
 
 ![Add periodic task](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/add_periodic_task.PNG)
@@ -14,17 +16,17 @@ The results of the task can be monitored under the results.
 
 
 
-## List of tasks to set up
+### List of tasks to set up
 * Municipalities
-* Index Search Column
+* Index search solumns
 * Import MDS Data
 * Addresses
 * Eco-counter
 * Culture routes
 * Bicycle stands
-* Gas Filling Stations
-* IoT Data
-If the database is empty, all the task should be configured and then run manually to populate the database.
+* Gas filling stations
+* IoT data
+If the database is empty, all the tasks should be created and then run manually to populate the database. The tasks are then run according to how they are scheduled.
 
 
 ### What should be set for every Task.
@@ -51,8 +53,8 @@ After the Task has finished, the result can be found under task results.
 ## One-off tasks
 
 ### Index Search Columns, _smbackend_turku.tasks.import_index_search_columns_ 
-Configure the task a one-off task and run it manually when needed. This task indexes the search columns and must be run after the first time the registered task smbackend_turku.tasks.import_mds_data_is run. It can also be used if the search columns need to be indexed for some reason.
-The search uses the search columns when searching data, if they are empty or outdatet the search results will be faulty, most of the importers updates the search columns automatically.
+Configure the task a one-off task and run it manually when needed. This task indexes the search columns and must be run after the first time the registered task _smbackend_turku.tasks.import_mds_data_ is run. It can also be used if the search columns needs to be indexed for some reason.
+The search uses the search columns when searching data, if they are empty or outdated the search results will be faulty, most of the importers updates the search columns automatically.
 
 ## Periodic tasks
 
@@ -70,7 +72,7 @@ It imports the Services, ServiceNodes, Units and Accessability data.
 MDS data should be imported once a day add the following crontab schedule.
 ![Once a day at 1 a.m.](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/crontab_once_a_day_at_1_am.PNG)
 
-If MDS_data is imported the first time into a empty database the Index Search Columns task must be run.
+If MDS_data is imported the first time into a empty database the _smbackend_turku.tasks.import_index_search_columns_ task must be run afterwards.
 
 ### Addresses
 Addresses should be imported ~3-4 times in a year. 
@@ -83,8 +85,8 @@ This imports all the addresses in Southwest Finland and indexes search columns, 
 
 #### Separately importing addresses
 There are three different registered tasks for address importing and the they should be imported in the following order.
-1. _smbackend_turku.tasks.import_addresses_, this import addresses from the WFS server hosted by Turku. The data contains addresses of Kaarina and Turku.
-2. _smbackend_turku.tasks.import_enriched_addresses_, this enriches the addresses imported from the WFS server, i.e. Kaarina and Turku. This can me set to run 1h after the first address importer.
+1. _smbackend_turku.tasks.import_addresses_, this imports addresses from the WFS server hosted by Turku. The data contains addresses of Kaarina and Turku.
+2. _smbackend_turku.tasks.import_enriched_addresses_, this enriches the addresses imported from the WFS server, i.e. Kaarina and Turku. This can be set to run 1h after the first address importer.
 3. _smbackend_turku.tasks.import_geo_search_addresses_, this imports the addresses of Southwest Finland, except for Turku and Kaarina, note this task might run for 7-9h.
 4. Finally manually run the task with registered task _smbackend_turku.tasks.import_index_search_columns_ to update the search columns
 
@@ -110,10 +112,10 @@ e.g. At 02:00 on day-of-month 3
 ### Bicycle Stands, _smbackend_turku.tasks.import_bicycle_stands_
 Schedule to be imported once a month.
 
-### Gas Filling Stations, 
+### Gas Filling Stations, _smbackend_turku.tasks.import_gas_filling_stations_
 Schedule to be imported ~3 times a year.
 
-### IoT-Data
+### IoT-Data, _iot.tasks.import_iot_data_
 Create a task for every IoT-data source. The scheduling depends on how often the source data is updated and what is reasonable to keep the data up to date. Every task needs the three letter name of the IoT-data source to be added to the arguments.
 e.g. we add a IoT-data source with the three letter name R24. Note the quotes surrounding the name(R24).
 
