@@ -1,6 +1,7 @@
 ### Convention used
 The name of the task (registered) is marked as _italic_. 
 e.g. _smbackend_turku.tasks.import_mds_data_ is the register task name of the task that import MDS data.
+
 ![smbackend_turku.tasks.import_mds_data](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/task_registered.PNG) 
 
 ### Tasks
