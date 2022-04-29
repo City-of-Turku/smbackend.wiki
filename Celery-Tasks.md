@@ -57,6 +57,20 @@ After the Task has finished, the result can be found under task results.
 Configure the task as one-off task and run it manually when needed. This task indexes the search columns and must be run after the first time the registered task _smbackend_turku.tasks.import_mds_data_ is run. It can also be used if the search columns needs to be indexed for some reason.
 The search uses the search columns when searching data, if they are empty or outdated the search results will be faulty, most of the importers updates the search columns automatically.
 
+### Separately importing MDS data, _smbackend_turku.tasks.turku_services_import_
+It is possible to separately import MDS entities, the entities names are: services, accessibility, units.
+To separately import a entity create a task with the registered name _smbackend_turku.tasks.turku_services_import_ and pass the
+entity name as argument.
+e.g. to only import the units. 
+
+![import only units](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/import_units.PNG)
+
+### Deleting a externally imported source, _smbackend_turku.tasks.delete_external_source_
+Create the task with the registered task _smbackend_turku.tasks.delete_external_source_ and specify the name of the sources to be deleted in the arguments. 
+e.g. this deletes gas_filling_stations.
+
+![delete gas_filling_stations argument](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/delete_external_source.PNG)
+
 ## Periodic tasks
 
 ### Municipalities, _smbackend_turku.tasks.geo_import_municipalities_
@@ -111,13 +125,13 @@ e.g. At 02:00 on day-of-month 3
 ![once a month](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/once_a_month.PNG)
 
 
-### Bicycle Stands, _smbackend_turku.tasks.import_bicycle_stands_
+### Bicycle Stands, _smbackend_turku.tasks.import_bicycle_stands_, source name bicycle_stands
 Schedule to be imported once a month.
 
 ### Payment Zones, _mobility_data.tasks.import_payments_zones_
 Schedule to be imported once a year.
 
-### Gas Filling Stations, _smbackend_turku.tasks.import_gas_filling_stations_
+### Gas Filling Stations, _smbackend_turku.tasks.import_gas_filling_stations_, source name gas_filling_stations
 Schedule to be imported ~3 times a year.
 
 ### IoT-Data, _iot.tasks.import_iot_data_
@@ -127,12 +141,4 @@ e.g. we add a IoT-data source with the three letter name R24. Note the quotes su
 ![arguments](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/args_example.PNG)
 
 
-### Separately importing MDS data, _smbackend_turku.tasks.turku_services_import_
-It is possible to separately import MDS entities, the entities names are: services, accessibility, units.
-To separately import a entity create a task with the registered name _smbackend_turku.tasks.turku_services_import_ and pass the
-entity name as argument.
-e.g. to only import the units. 
 
-![import only units](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/import_units.PNG)
-
-### Deleting a externally imported source, _smbackend_turku.tasks.turku_services_import_
