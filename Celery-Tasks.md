@@ -77,14 +77,14 @@ If MDS_data is imported the first time into a empty database the _smbackend_turk
 
 ### Separately importing MDS data
 It is possible to separately import MDS entities, the entities names are: services, accessibility, units.
-To separately import a entity pass the name create a task with the registered name _smbackend_turku.tasks.import_mds_data_ and pass the
+To separately import a entity create a task with the registered name _smbackend_turku.tasks.import_mds_data_ and pass the
 entity name as argument.
 e.g. to only import the units. 
 
 ![import only units](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/import_units.PNG)
 
 
-### 
+
 ### Addresses
 Addresses should be imported ~3-4 times in a year. 
 e.g. At 22:00 on day-of-month 4 in January, May, and September.
