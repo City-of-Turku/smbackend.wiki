@@ -75,15 +75,6 @@ MDS data should be imported once a day, add the following crontab schedule.
 
 If MDS_data is imported the first time into a empty database the _smbackend_turku.tasks.import_index_search_columns_ task must be run afterwards.
 
-### Separately importing MDS data
-It is possible to separately import MDS entities, the entities names are: services, accessibility, units.
-To separately import a entity create a task with the registered name _smbackend_turku.tasks.import_mds_data_ and pass the
-entity name as argument.
-e.g. to only import the units. 
-
-![import only units](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/import_units.PNG)
-
-
 
 ### Addresses
 Addresses should be imported ~3-4 times in a year. 
@@ -135,3 +126,13 @@ e.g. we add a IoT-data source with the three letter name R24. Note the quotes su
 
 ![arguments](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/args_example.PNG)
 
+
+### Separately importing MDS data, _smbackend_turku.tasks.turku_services_import_
+It is possible to separately import MDS entities, the entities names are: services, accessibility, units.
+To separately import a entity create a task with the registered name _smbackend_turku.tasks.turku_services_import_ and pass the
+entity name as argument.
+e.g. to only import the units. 
+
+![import only units](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/import_units.PNG)
+
+### Deleting a externally imported source, _smbackend_turku.tasks.turku_services_import_
