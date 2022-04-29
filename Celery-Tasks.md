@@ -18,15 +18,16 @@ The results of the task can be monitored under the results.
 
 ### List of tasks to set up
 * Municipalities
-* Index search solumns
+* Index search columns
 * Import MDS Data
 * Addresses
 * Eco-counter
 * Culture routes
 * Bicycle stands
+* Payment zones
 * Gas filling stations
 * IoT data
-If the database is empty, all the tasks should be created and then run manually to populate the database. The tasks are then run according to how they are scheduled.
+**Note** If the database is empty, all the tasks should be created and then run manually in the listed order to populate the database. The tasks are then continuously run according to how they are scheduled.
 
 
 ### What should be set for every Task.
@@ -74,6 +75,16 @@ MDS data should be imported once a day, add the following crontab schedule.
 
 If MDS_data is imported the first time into a empty database the _smbackend_turku.tasks.import_index_search_columns_ task must be run afterwards.
 
+### Separately importing MDS data
+It is possible to separately import MDS entities, the entities names are: services, accessibility, units.
+To separately import a entity pass the name create a task with the registered name _smbackend_turku.tasks.import_mds_data_ and pass the
+entity name as argument.
+e.g. to only import the units. 
+
+![import only units](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/import_units.PNG)
+
+
+### 
 ### Addresses
 Addresses should be imported ~3-4 times in a year. 
 e.g. At 22:00 on day-of-month 4 in January, May, and September.
@@ -111,6 +122,9 @@ e.g. At 02:00 on day-of-month 3
 
 ### Bicycle Stands, _smbackend_turku.tasks.import_bicycle_stands_
 Schedule to be imported once a month.
+
+### Payment Zones, _mobility_data.tasks.import_payments_zones_
+Schedule to be imported once a year.
 
 ### Gas Filling Stations, _smbackend_turku.tasks.import_gas_filling_stations_
 Schedule to be imported ~3 times a year.
