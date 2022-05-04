@@ -27,7 +27,8 @@ The results of the task can be monitored under the results.
 * Payment zones
 * Gas filling stations
 * Scooter restrictions
-* IoT data
+* Speed limit zones
+* IoT-data
 **Note** If the database is empty, all the tasks should be created and then run manually in the listed order to populate the database. The tasks are then continuously run according to how they are scheduled.
 
 
@@ -137,6 +138,9 @@ Schedule to be imported ~3 times a year.
 
 ### Scooter restrictions, _mobility_data.tasks.import_scooter_restrictions_
 Schedule to be imported once a month.
+
+### Speed limit zones, _mobility_data.tasks.import_speed_limit_zones_
+Schedule to be imported twice a year.
 
 ### IoT-Data, _iot.tasks.import_iot_data_
 Create a task for every IoT data source. The scheduling depends on how often the source data is updated and what is reasonable to keep the data up to date. Every task needs the three letter name of the IoT data source to be added to the arguments.
