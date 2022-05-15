@@ -122,7 +122,7 @@ The Interval Schedule should be set every hour.
 
 
 ### Culture Routes, _mobility_data.tasks.import_culture_routes_
-Schedule the culture routes to be imported once a month.
+Schedule the culture routes to be imported once a month. Optionally add argument "--delete" to delete all imported culture routes before importing new ones.
 e.g. At 02:00 on day-of-month 3
 
 ![once a month](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/once_a_month.PNG)
