@@ -26,6 +26,7 @@ The results of the task can be monitored under the results.
 * Bicycle stands
 * Payment zones
 * Gas filling stations
+* Charging stations
 * Scooter restrictions
 * Speed limit zones
 * Accessories (public toilets, tables, benches, furniture groups)
@@ -136,6 +137,9 @@ Schedule to be imported once a year.
 
 ### Gas Filling Stations, _smbackend_turku.tasks.import_gas_filling_stations_, source name gas_filling_stations
 Schedule to be imported ~3 times a year.
+
+### Charging stations, _smbackend_turku.tasks.import_charging_stations_
+The data should be imported when the data is changed. 
 
 ### Scooter restrictions, _mobility_data.tasks.import_scooter_restrictions_
 Schedule to be imported once a month.
