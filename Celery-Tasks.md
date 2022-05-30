@@ -156,7 +156,7 @@ Schedule to be imported 4 times a year.
 The task should be run every time the static data is added or updated. This can also be done from the mobility data DataSource admin view when
 adding/updating the data.
 
-### Parking places for car sharing cars, _mobility_data.tasks.import_car_share_parking_places_
+### Parking places for car sharing cars, _mobility_data.tasks.import_share_car_parking_places_
 The task should be run every time the static data is added or updated. This can also be done from the mobility data DataSource admin view when
 adding/updating the data.
 
