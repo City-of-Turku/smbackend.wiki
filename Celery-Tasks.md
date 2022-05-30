@@ -15,7 +15,6 @@ The results of the task can be monitored under the results.
 ![Task results](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/celery_results.PNG)
 
 
-
 ### List of tasks to set up
 * Municipalities
 * Index search columns
@@ -31,6 +30,7 @@ The results of the task can be monitored under the results.
 * Speed limit zones
 * Accessories (public toilets, tables, benches, furniture groups)
 * Bike service stations
+* Parking places for car sharing cars
 * IoT-data
 **Note** If the database is empty, all the tasks should be created and then run manually in the listed order to populate the database. The tasks are then continuously run according to how they are scheduled.
 
@@ -153,7 +153,11 @@ Imports benches, public toilets, tables and furniture groups.
 Schedule to be imported 4 times a year.
 
 ### Bike service stations, _smbackend_turku.tasks.import_bike_service_stations_
-The task should be run every time the static data is updated. This can also be done from the mobility data DataSource admin view when
+The task should be run every time the static data is added or updated. This can also be done from the mobility data DataSource admin view when
+adding/updating the data.
+
+### Parking places for car sharing cars, _mobility_data.tasks.import_car_share_parking_places_
+The task should be run every time the static data is added or updated. This can also be done from the mobility data DataSource admin view when
 adding/updating the data.
 
 ### IoT-Data, _iot.tasks.import_iot_data_
