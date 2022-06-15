@@ -31,7 +31,9 @@ The results of the task can be monitored under the results.
 * Accessories (public toilets, tables, benches, furniture groups)
 * Bike service stations
 * Parking places for car sharing cars
+* Bicycle networks
 * IoT-data
+
 **Note** If the database is empty, all the tasks should be created and then run manually in the listed order to populate the database. The tasks are then continuously run according to how they are scheduled.
 
 
@@ -159,6 +161,11 @@ adding/updating the data.
 ### Parking places for car sharing cars, _mobility_data.tasks.import_share_car_parking_places_
 The task should be run every time the static data is added or updated. This can also be done from the mobility data DataSource admin view when
 adding/updating the data.
+
+### Bicycle networks, _mobility_data.tasks.import_bicycle_networks_
+Imports brush salted and brush sanded bicycle networks.
+The task should be scheduled to be run 3 times a year.
+
 
 ### IoT-Data, _iot.tasks.import_iot_data_
 Create a task for every IoT data source. The scheduling depends on how often the source data is updated and what is reasonable to keep the data up to date. Every task needs the three letter name of the IoT data source to be added to the arguments.
