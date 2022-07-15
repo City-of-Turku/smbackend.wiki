@@ -16,11 +16,14 @@ The results of the task can be monitored under the results.
 
 
 ### List of tasks to set up
+#### MDS-data, addresses, eco-counter etc...
 * Municipalities
 * Index search columns
 * Import MDS Data
 * Addresses
 * Eco-counter
+#### Mobility data
+**Note** it is possible to import all mobility data source with one task, [see](### Importing all mobility datas.)[see](### Importing all mobility datas.)
 * Culture routes
 * Bicycle stands
 * Payment zones
@@ -48,7 +51,6 @@ The results of the task can be monitored under the results.
 Optionally:
 * Arguments 
 * Setting the task to One-off task, e.g. will only be run once. 
-
 
  
 ![One-off task](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/one-off-task.PNG)
@@ -126,6 +128,12 @@ The Interval Schedule should be set every hour.
 ![every hour](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/every_hour.PNG)
 
 
+### Importing all mobility datas.
+
+#### To services list, _smbackend_turku.tasks.import_mobility_data_
+Imports all mobility data sources to the services list.
+#### To mobility view, _mobility_data.tasks.import_mobility_data_
+Imports all mobility data source to the mobility view.
 
 ### Culture Routes, _mobility_data.tasks.import_culture_routes_
 Schedule the culture routes to be imported once a month. Optionally add argument "--delete" to delete all imported culture routes before importing new ones.
