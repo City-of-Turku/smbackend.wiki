@@ -23,7 +23,7 @@ The results of the task can be monitored under the results.
 * Addresses
 * Eco-counter
 #### Mobility data
-**Note** it is possible to import all mobility data source with one task, [see](### Importing all mobility datas.)[see](### Importing all mobility datas.)
+**Note** it is possible to import all mobility data source with one task, [see](Celery-Tasks#importing-all-mobility-datas)
 * Culture routes
 * Bicycle stands
 * Payment zones
