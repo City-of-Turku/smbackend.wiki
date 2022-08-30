@@ -16,12 +16,12 @@ The results of the task can be monitored under the results.
 
 
 ### List of tasks to set up
-#### MDS-data, addresses, eco-counter etc...
+#### MDS-data, addresses, counter data etc...
 * Municipalities
 * Index search columns
 * Import MDS Data
 * Addresses
-* Eco-counter
+* Counter data
 #### Mobility data
 **Note** it is possible to import all mobility data sources with one task, [see](Celery-Tasks#importing-all-mobility-datas).
 * Culture routes
@@ -118,11 +118,11 @@ There are three different registered tasks for address importing and the they sh
 4. Finally manually run the task with registered task _smbackend_turku.tasks.import_index_search_columns_ to update the search columns
 
 
-### Eco-counter
-#### Initial, _eco_counter.tasks.initial_import_eco_counter_
-Before starting hourly imports, a one-off task must be run, this can be done manually. The task can also be used afterwards, if the eco-counters hourly importer for some reason gets stuck etc. The task should be configured as a One-off Task.
+### Counter data
+#### Initial, _eco_counter.tasks.initial_import_counter_data_
+Before starting hourly imports, a one-off task must be run, this can be done manually. The task can also be used afterwards, if the hourly importer for some reason gets stuck etc. The task should be configured as a One-off Task.
 
-#### Hourly, _eco_counter.tasks.import_eco_counter_
+#### Hourly, _eco_counter.tasks.import_counter_data_
 The Interval Schedule should be set every hour.
 
 ![every hour](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/every_hour.PNG)
