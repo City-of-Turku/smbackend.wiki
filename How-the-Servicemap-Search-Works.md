@@ -5,7 +5,7 @@ Every table that is included in the search, contains columns (named search_colum
 
 Tables(entities), columns and column weights (A=highest, B, C, D=lowest) that are included in the search. The content of the columns is generated to the search columns as lexemes with weights.
 
--   Unit (name A, service_names B, extra C, address_zip D, syllables_fi A), Note, all the names of the services that are in the Unit are in the service_names column. This allows to find units by their service. e.g., searching with “museo” returns “Turun Linna” as it has a service called “museo”.
+-   Unit (name A, service_names B, extra C, address_zip D, syllables_fi A), Note, all the names of the services that are in the Unit are in the service_names column. This allows to find Units by their service. e.g., searching with “museo” returns “Turun Linna” as it has a service called “museo”.
 -   Service (name A)
 -   ServiceNode (name A, syllables_fi A)
 -   AdministrativeDivision (name A, extra B)
