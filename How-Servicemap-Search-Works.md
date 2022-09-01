@@ -1,5 +1,5 @@
 
-**Search columns**
+## Search columns
 
 Every table that is included in the search, contains columns (named search_column) for every language with lexemes that are used when searching. The lexemes\* are generated from data in the columns that are defined to be included in the search. Stop words\*\* (e.g., “on”, “en”, “me”, “te”, “hän” etc.) are removed. The data in the search columns is the data the search uses when it searches. The lexemes are also weighted. The weight is used when ranking search results, i.e., if the search finds two duplicate lexemes withing the same table(entity) the one with the higher weight will be above the other in the results. The reason for weighting is that it is preferable that the name of the entity to be more important in the search results than for example some data in the extra field.
 
@@ -13,7 +13,7 @@ Tables(entities), columns and column weights (A=highest, B, C, D=lowest) that ar
 
 The search column is populated using signals when the row is saved. The search columns can also be manually populated with the *index_search_columns* and emptied with the *empty_search_columns* management commands.
 
-**Syllables**
+## Syllables
 
 For generating syllables libvoikko is used and syllables are only generated for the Finnish language. The syllables are included into the search columns. Including syllables to the search columns allows searching for compound words, e.g., searching “asema” results in “paloasema” and “terveysasema”.
 
@@ -23,7 +23,7 @@ Tables and the columns from which syllables are generated
 -   ServiceNode (name_fi)
 -   Service (name_fi)
 
-**Example**:
+### Example:
 
 A Unit with the name ”Maariankadun päivähoitoyksikkö”. The *syllables_fi* column contains the generated syllables and the *search_column_fi* the lexemes generated from the *name* and *syllables_fi* cells. Note, this is only for the Finnish language.
 
@@ -33,7 +33,7 @@ A Unit with the name ”Maariankadun päivähoitoyksikkö”. The *syllables_fi*
 
 \*\*Stop words are words that are very common, appear in almost every document, and have no discrimination value. Therefore, they can be ignored in the context searching.
 
-**Search View\***
+## Search View*
 
 The search view contains the search columns of the tables included in the search and columns for identifying the type and id of the entity. For optimization reasons the actual search is done by querying the search view.
 
