@@ -44,7 +44,7 @@ Example row from the view, this also shows the columns in the view. The name(mus
 
 ## Full text search
 
-The core of the search is implemented with PostgreSQL Full text search. Full Text Searching provides the capability to identify natural-language documents that satisfy a query, and optionally to sort them by relevance to the query. 
+The core of the search is implemented with PostgreSQL Full text search. It provides the capability to identify natural-language documents that satisfy a query, and optionally to sort them by relevance to the query. 
 
 ## Step by step explanation
 
