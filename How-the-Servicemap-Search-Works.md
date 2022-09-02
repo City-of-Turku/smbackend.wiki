@@ -36,7 +36,7 @@ A Unit with the name ”Maariankadun päivähoitoyksikkö”. The *syllables_fi*
 
 The search view contains the search columns of the tables included in the search and columns for identifying the type and id of the entity. For optimization reasons the actual search is done by querying the search view.
 
-Example row from the view, this also shows the columns in the view. The name(museo) of the Service can also be seen in the search column.
+Example row from the view, this also shows the columns in the view. Note, the name("museo") of the Service that the Unit has is also included into the search columns.
 
 ![search view](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/search_search_view.png)
 
@@ -44,7 +44,7 @@ Example row from the view, this also shows the columns in the view. The name(mus
 
 ## Full text search
 
-The core of the search is implemented with PostgreSQL Full text search. It provides the capability to identify natural-language documents that satisfy a query, and optionally to sort them by relevance to the query. 
+The core of the search is implemented with PostgreSQL [Full Text Search](https://www.postgresql.org/docs/current/textsearch.html). It provides the capability to identify natural-language documents that satisfy a query, and optionally to sort them by relevance to the query. 
 
 ## Step by step explanation
 
