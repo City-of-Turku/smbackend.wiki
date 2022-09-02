@@ -26,8 +26,8 @@ Tables and the columns from which syllables are generated
 ### Example:
 
 A Unit with the name ”Maariankadun päivähoitoyksikkö”. The *syllables_fi* column contains the generated syllables and the *search_column_fi* the lexemes generated from the *name* and *syllables_fi* cells. Note, this is only for the Finnish language.
+![search columns](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/search_search_columns.png)
 
-![](media/f46ea19c361f6b1d32682806ae8742c9.png)
 
 \*A lexeme is a string, just like a token, but it has been *normalized* so that different forms of the same word are made alike. For example, normalization almost always includes folding upper-case letters to lower-case, and often involves removal of suffixes (such as s or es in English). This allows searches to find variant forms of the same word, without tediously entering all the possible variants.
 
