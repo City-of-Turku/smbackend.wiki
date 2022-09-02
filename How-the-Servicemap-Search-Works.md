@@ -13,6 +13,9 @@ Tables(entities), columns and column weights (A=highest, B, C, D=lowest) that ar
 
 The search column is populated using signals when the row is saved. The search columns can also be manually populated with the *index_search_columns* and emptied with the *empty_search_columns* management commands.
 
+\*A lexeme is a string, just like a token, but it has been *normalized* so that different forms of the same word are made alike. For example, normalization almost always includes folding upper-case letters to lower-case, and often involves removal of suffixes (such as s or es in English). This allows searches to find variant forms of the same word, without tediously entering all the possible variants.
+
+\*\*Stop words are words that are very common, appear in almost every document, and have no discrimination value. Therefore, they can be ignored in the context searching.
 ## Syllables
 
 For generating syllables libvoikko is used and syllables are only generated for the Finnish language. The syllables are included into the search columns. Including syllables to the search columns allows searching for compound words, e.g., searching “asema” results in “paloasema” and “terveysasema”.
@@ -29,15 +32,11 @@ A Unit with the name ”Maariankadun päivähoitoyksikkö”. The *syllables_fi*
 ![search columns](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/search_search_columns.png)
 
 
-\*A lexeme is a string, just like a token, but it has been *normalized* so that different forms of the same word are made alike. For example, normalization almost always includes folding upper-case letters to lower-case, and often involves removal of suffixes (such as s or es in English). This allows searches to find variant forms of the same word, without tediously entering all the possible variants.
-
-\*\*Stop words are words that are very common, appear in almost every document, and have no discrimination value. Therefore, they can be ignored in the context searching.
-
 ## Search View*
 
 The search view contains the search columns of the tables included in the search and columns for identifying the type and id of the entity. For optimization reasons the actual search is done by querying the search view.
 
-Example row from the view, this also shows the columns in the view.
+Example row from the view, this also shows the columns in the view. The name(museo) of the Service can also be seen in the search column.
 
 ![search view](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/search_search_view.png)
 
