@@ -42,6 +42,10 @@ Example row from the view, this also shows the columns in the view. The name(mus
 
 \* A view is a virtual table based on the result-set of an SQL statement. In Servicemap it creates the view from the tables used in search.
 
+## Full text search
+
+The core of the search is implemented with PostgreSQL Full text search. Full Text Searching provides the capability to identify natural-language documents that satisfy a query, and optionally to sort them by relevance to the query. 
+
 ## Step by step explanation
 
 This is a simplified explanation of how the search works with default arguments. The search can be called with numerous arguments and is highly configurable. Detailed information about the parameters that can be passed to the search can be found in the swagger [documentation](https://github.com/City-of-Turku/smbackend/blob/develop/services/search/specification.swagger.yaml).
