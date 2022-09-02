@@ -39,7 +39,7 @@ The search view contains the search columns of the tables included in the search
 
 Example row from the view, this also shows the columns in the view.
 
-![](media/add2698a52e99f5c2d684245b092f605.png)
+![search view](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/search_search_view.png)
 
 \* A view is a virtual table based on the result-set of an SQL statement. In Servicemap it creates the view from the tables used in search.
 
