@@ -23,7 +23,7 @@ Tables and the columns from which syllables are generated
 -   ServiceNode (name_fi)
 -   Service (name_fi)
 
-### Example:
+## Example:
 
 A Unit with the name ”Maariankadun päivähoitoyksikkö”. The *syllables_fi* column contains the generated syllables and the *search_column_fi* the lexemes generated from the *name* and *syllables_fi* cells. Note, this is only for the Finnish language.
 ![search columns](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/search_search_columns.png)
