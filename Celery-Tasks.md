@@ -120,13 +120,16 @@ There are three different registered tasks for address importing and the they sh
 
 ### Counter data
 #### Initial, _eco_counter.tasks.initial_import_counter_data_
-Before starting hourly imports, a one-off task must be run, this can be done manually. The task can also be used afterwards, if the hourly importer for some reason gets stuck etc. The task should be configured as a One-off Task.
+Before starting hourly imports, a one-off task must be run, this can be done manually. The task can also be used afterwards, if the hourly importer for some reason gets stuck etc. The task should be configured as a One-off Task. The task requires the counter(s) to be initialized as arguments.
+The counters are EC(Eco Counter), TC(Traffic Counter) and LC(Lam Counter). e.g., of arguments ["EC","TC"] would initialize and import the data for
+the Eco Counter and the Lam Counter.
+
 
 #### Hourly, _eco_counter.tasks.import_counter_data_
 The Interval Schedule should be set every hour.
-
 ![every hour](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/every_hour.PNG)
-
+The counter(s) to be imported must be set as arguments, e.g., ["TC","EC", "LC"] would import all counters, i.e., Eco Counter, Traffic Counter and
+Lam counter.
 
 ### Importing all mobility datas.
 
