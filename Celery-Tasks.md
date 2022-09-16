@@ -36,7 +36,7 @@ The results of the task can be monitored under the results.
 * Parking places for car sharing cars
 * Bicycle networks
 * Marinas
-* No staff parkings
+* Disabled and no staff parkings
 * IoT-data
 
 **Note** If the database is empty, all the tasks should be created and then run manually in the listed order to populate the database. The tasks are then continuously run according to how they are scheduled.
@@ -182,8 +182,8 @@ The task should be scheduled to be run 3 times a year.
 ### Marinas, _mobility_data.tasks.import_marinas_
 Imports marinas, guest marina and boat parking. The task should be run once a year(before the boating season) or if the data changes.
 
-### No staff parkings, _mobility_data.tasks.import_no_staff_parkings_
-Imports parking places that are not for the staff, as the data is static the importer should be run when the data changes.
+### Disabled and no staff parkings, _mobility_data.tasks.import_import_disabled_and_no_staff_parkings_
+Imports parking places that are for disabled and not for the staff, as the data is static the importer should be run when the data changes.
 
 ### IoT-Data, _iot.tasks.import_iot_data_
 Create a task for every IoT data source. The scheduling depends on how often the source data is updated and what is reasonable to keep the data up to date. Every task needs the three letter name of the IoT data source to be added to the arguments.
