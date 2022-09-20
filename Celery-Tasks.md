@@ -125,8 +125,8 @@ The counters are EC(Eco Counter), TC(Traffic Counter) and LC(Lam Counter). e.g.,
 the Eco Counter and the Lam Counter.
 
 
-#### Hourly, _eco_counter.tasks.import_counter_data_
-The Interval Schedule should be set every hour.
+#### Incremental, _eco_counter.tasks.import_counter_data_
+The Interval Schedule should be set every hour for Eco-Counter(EC) and Traffic-Counter(TC) and daily for LAM-Counter(LC) as the data gets updated on a daily basis.
 ![every hour](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/every_hour.PNG)
 The counter(s) to be imported must be set as arguments, e.g., ["TC","EC", "LC"] would import all counters, i.e., Eco Counter, Traffic Counter and
 Lam counter.
