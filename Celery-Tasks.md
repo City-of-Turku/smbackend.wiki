@@ -37,6 +37,7 @@ The results of the task can be monitored under the results.
 * Bicycle networks
 * Marinas
 * Disabled and no staff parkings
+* Street maintenance history
 * IoT-data
 
 **Note** If the database is empty, all the tasks should be created and then run manually in the listed order to populate the database. The tasks are then continuously run according to how they are scheduled.
@@ -184,6 +185,9 @@ Imports marinas, guest marina and boat parking. The task should be run once a ye
 
 ### Disabled and no staff parkings, _mobility_data.tasks.import_import_disabled_and_no_staff_parkings_
 Imports parking places that are for disabled and not for the staff, as the data is static the importer should be run when the data changes.
+
+### Street maintenance history, _street_maintenance.tasks.import_street_maintenance_history_
+Imports street maintenance history. The importer should be run every hour. The history size can be set as positional argument in the task. The default is 10000 works for every unit, e.g., ["100"] value in positional arguments imports 100 works for every unit.
 
 ### IoT-Data, _iot.tasks.import_iot_data_
 Create a task for every IoT data source. The scheduling depends on how often the source data is updated and what is reasonable to keep the data up to date. Every task needs the three letter name of the IoT data source to be added to the arguments.
