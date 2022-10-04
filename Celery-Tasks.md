@@ -37,6 +37,7 @@ The results of the task can be monitored under the results.
 * Bicycle networks
 * Marinas
 * Disabled and no staff parkings
+* Loading and unloading places
 * Street maintenance history
 * IoT-data
 
@@ -185,6 +186,9 @@ Imports marinas, guest marina and boat parking. The task should be run once a ye
 
 ### Disabled and no staff parkings, _mobility_data.tasks.import_import_disabled_and_no_staff_parkings_
 Imports parking places that are for disabled and not for the staff, as the data is static the importer should be run when the data changes.
+
+### Loading and unloading places, _mobility_data.tasks.import_loading_and_unloading_places_
+Imports loading and unloading places. The data is static and therefore the importer should be run when the data changes.
 
 ### Street maintenance history, _street_maintenance.tasks.import_street_maintenance_history_
 Imports street maintenance history. The importer should be run every hour. The history size can be set as positional argument in the task. The default is 10000 works for every unit, e.g., ["100"] value in positional arguments imports 100 works for every unit.
