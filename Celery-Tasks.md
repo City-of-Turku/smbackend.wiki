@@ -21,6 +21,7 @@ The results of the task can be monitored under the results.
 * Index search columns
 * Import MDS Data
 * Addresses
+* Divisions
 * Counter data
 #### Mobility data
 **Note** it is possible to import all mobility data sources with one task, [see](Celery-Tasks#importing-all-mobility-datas).
@@ -102,6 +103,16 @@ MDS data should be imported once a day, add the following crontab schedule.
 
 If MDS_data is imported the first time into a empty database the _smbackend_turku.tasks.import_index_search_columns_ task must be run afterwards.
 
+### Divisions, _smbackend_turku.tasks.import_division_
+Imports:
+* Voting districts
+* Zip code area
+* Finnish school districts fi
+* Swedish lower comprehensive school districts 
+* Swedish  upper comprehensive school districts
+
+... more to come..
+The divisions should be imported once a day.
 
 ### Addresses
 Addresses should be imported ~3-4 times in a year. 
