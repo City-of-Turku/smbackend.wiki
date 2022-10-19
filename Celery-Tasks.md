@@ -107,7 +107,7 @@ If MDS_data is imported the first time into a empty database the _smbackend_turk
 Imports:
 * Voting districts
 * Zip code area
-* Finnish school districts fi
+* Finnish school districts
 * Swedish lower comprehensive school districts 
 * Swedish  upper comprehensive school districts
 
