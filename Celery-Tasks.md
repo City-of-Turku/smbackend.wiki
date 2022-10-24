@@ -39,6 +39,7 @@ The results of the task can be monitored under the results.
 * Marinas
 * Disabled and no staff parkings
 * Loading and unloading places
+* Lounaistieto shapefiles
 * Street maintenance history
 * IoT-data
 
@@ -200,6 +201,12 @@ Imports parking places that are for disabled and not for the staff, as the data 
 
 ### Loading and unloading places, _mobility_data.tasks.import_loading_and_unloading_places_
 Imports loading and unloading places. The data is static and therefore the importer should be run when the data changes.
+
+### Lounaistieto shapefiles, _mobility_data.tasks.import_lounaistieto_shapefiles_
+The importer should be set to run once a month.
+Currently is set to import:
+* Marinas in Southwest Finland
+* Slipways in Southwest Finalnd
 
 ### Street maintenance history
 
