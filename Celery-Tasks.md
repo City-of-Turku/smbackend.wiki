@@ -107,14 +107,14 @@ If MDS_data is imported the first time into a empty database the _smbackend_turk
 
 ### Divisions, _smbackend_turku.tasks.import_division_
 Imports:
+* Major districts
+* Districts
+* Sub districts
 * Voting districts
 * Zip code areas
 * Finnish school districts
 * Swedish lower comprehensive school districts 
 * Swedish  upper comprehensive school districts
-
-... more to come..
-The divisions should be imported once a day.
 
 ### Addresses
 Addresses should be imported ~3-4 times in a year. 
@@ -207,15 +207,17 @@ Imports loading and unloading places. The data is static and therefore the impor
 The importer should be set to run once a month.
 Currently is set to import:
 * Marinas in Southwest Finland
-* Slipways in Southwest Finalnd
-
+* Slipways in Southwest Finland
+* Ferry routes in Southwest Finland
+* Fishing spots in Southwest Finland
 ### Street maintenance history
 
 #### Infraroad, _street_maintenance.tasks.import_infraroad_street_maintenance_history_
 Imports street maintenance history from Infraroad. The importer should be run every 15 minutes. The history size can be set as positional argument in the task. The default is 10000 works for every unit, e.g., ["100"] value in positional arguments imports 100 works for every unit. A work contains the timestamp, point data and events.
 #### Autori(YIT), _street_maintenance.tasks.import_autori_street_maintenance_history_
 Imports street maintenance history from Auria(YIT). The importer should be run every 15 minutes. The history size can be set as positional argument in the task. The history size is in days, e.g., ["10"] would import the past 10 days. Note, the maximum size for the history size for Autori is 31.
-
+#### Kuntec, _street_maintenance.tasks.import_kuntec_street_maintenance_history_
+Imports street maintencance history from Kuntec. The importer should be run every 15 minutes. The history size can be set as positional argument in the task. The history size is in days, e.g., ["10"] would import the past 10 days. Note, the maximum size for the history size for Kuntec is 31.
 ### Paavonpolkus, _mobility_data.tasks.import_paavonpolkus_
 The data should be imported if changed, otherwise once a year. 
 
