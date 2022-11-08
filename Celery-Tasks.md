@@ -46,7 +46,6 @@ The results of the task can be monitored under the results.
 
 **Note** If the database is empty, all the tasks should be created and then run manually in the listed order to populate the database. The tasks are then continuously run according to how they are scheduled.
 
-
 ### What should be set for every Task.
 * Name, descriptive name of the task
 * Task (registered), this is the name of task that is registered to Celery.
@@ -226,6 +225,9 @@ Create a task for every IoT data source. The scheduling depends on how often the
 e.g. we add a IoT-data source with the three letter name R24. Note the quotes surrounding the name(R24).
 
 ![arguments](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/args_example.PNG)
+
+## Deleting mobility data, _mobility_data.tasks.delete_mobility_data_
+Whit this task it is possible to delete mobility units for given content types. Give the three letter content type as argument e.g., ["PPU"], would delete all the mobile units that are of PPU(Paavonpolku) content type. It is also possible to give many content types as argument e.g., ["PPU", "SSL"].
 
 
 
