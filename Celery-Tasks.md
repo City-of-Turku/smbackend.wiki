@@ -236,7 +236,7 @@ e.g. we add a IoT-data source with the three letter name R24. Note the quotes su
 ![arguments](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/args_example.PNG)
 
 ## Deleting mobility data, _mobility_data.tasks.delete_mobility_data_
-Whit this task it is possible to delete mobility units for given content types. Give the three letter content type as argument e.g., ["PPU"], would delete all the mobile units that are of PPU(Paavonpolku) content type. It is also possible to give many content types as argument e.g., ["PPU", "SSL"].
+Whit this task it is possible to delete mobility units for given content types. Give content type name as argument e.g., ["PaavonPolku"], would delete all the mobile units that are 'Paavonpolku' content type. It is also possible to give many content types as argument e.g., ["PaavonPolku", "FitnessTrail"].
 
 
 
