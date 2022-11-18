@@ -43,6 +43,7 @@ The results of the task can be monitored under the results.
 * Street maintenance history
 * Paavonpolkus
 * Outdoor trails
+* Traffic signs
 * IoT-data
 
 **Note** If the database is empty, all the tasks should be created and then run manually in the listed order to populate the database. The tasks are then continuously run according to how they are scheduled.
@@ -221,9 +222,13 @@ Imports street maintencance history from Kuntec. The importer should be run ever
 ### Paavonpolkus, _mobility_data.tasks.import_paavonpolkus_
 The data should be imported if changed, otherwise once a year. 
 
-### Outdoor trails _mobility_data.tasks.import_outdoor_trails_
+### Outdoor trails, _mobility_data.tasks.import_outdoor_trails_
 Imports paddling, hiking, nature and fitness trails. The importer should be run once a month.
-
+### Traffic signs, _mobility_data.tasks.import_traffic_signs_
+Importer should be run once a month.
+Imports:
+* Crosswalk signs
+* Disabled parking signs
 ### IoT-Data, _iot.tasks.import_iot_data_
 Create a task for every IoT data source. The scheduling depends on how often the source data is updated and what is reasonable to keep the data up to date. Every task needs the three letter name of the IoT data source to be added to the arguments.
 e.g. we add a IoT-data source with the three letter name R24. Note the quotes surrounding the name(R24).
