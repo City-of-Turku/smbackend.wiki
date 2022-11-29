@@ -240,7 +240,7 @@ Imports following signs:
 * Railway level crossing with booms
 * Single track railway level crossing with booms
 * taxi stand
-
+* Ticket machine
 ### IoT-Data, _iot.tasks.import_iot_data_
 Create a task for every IoT data source. The scheduling depends on how often the source data is updated and what is reasonable to keep the data up to date. Every task needs the three letter name of the IoT data source to be added to the arguments.
 e.g. we add a IoT-data source with the three letter name R24. Note the quotes surrounding the name(R24).
