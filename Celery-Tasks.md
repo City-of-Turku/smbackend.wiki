@@ -233,6 +233,9 @@ Imports:
 * Local traffic bus stop signs
 * Long-distance bus stop signs
 * Parking forbidden signs
+* Obligation to use parking disc signs
+* Paid parking signs
+* Parking lot signs
 ### IoT-Data, _iot.tasks.import_iot_data_
 Create a task for every IoT data source. The scheduling depends on how often the source data is updated and what is reasonable to keep the data up to date. Every task needs the three letter name of the IoT data source to be added to the arguments.
 e.g. we add a IoT-data source with the three letter name R24. Note the quotes surrounding the name(R24).
