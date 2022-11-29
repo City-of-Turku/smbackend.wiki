@@ -226,16 +226,21 @@ The data should be imported if changed, otherwise once a year.
 Imports paddling, hiking, nature and fitness trails. The importer should be run once a month.
 ### Traffic signs, _mobility_data.tasks.import_traffic_signs_
 Importer should be run once a month.
-Imports:
-* Crosswalk signs
-* Disabled parking signs
-* Parking terminal signs
-* Local traffic bus stop signs
-* Long-distance bus stop signs
-* Parking forbidden signs
-* Obligation to use parking disc signs
-* Paid parking signs
-* Parking lot signs
+Imports following signs:
+* Crosswalk
+* Disabled parking
+* Parking terminal
+* Local traffic bus stop
+* Long-distance bus stop
+* Parking forbidden
+* Obligation to use parking disc
+* Paid parking
+* Parking lot
+* Railway level crossing without booms
+* Railway level crossing with booms
+* Single track railway level crossing with booms
+* taxi stand
+
 ### IoT-Data, _iot.tasks.import_iot_data_
 Create a task for every IoT data source. The scheduling depends on how often the source data is updated and what is reasonable to keep the data up to date. Every task needs the three letter name of the IoT data source to be added to the arguments.
 e.g. we add a IoT-data source with the three letter name R24. Note the quotes surrounding the name(R24).
