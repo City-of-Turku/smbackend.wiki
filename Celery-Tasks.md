@@ -216,6 +216,8 @@ Currently is set to import:
 
 #### Infraroad, _street_maintenance.tasks.import_infraroad_street_maintenance_history_
 Imports street maintenance history from Infraroad. The importer should be run every 15 minutes. The history size can be set as positional argument in the task. The default is 10000 works for every unit, e.g., ["100"] value in positional arguments imports 100 works for every unit. A work contains the timestamp, point data and events.
+#### Destia, _street_maintenance.tasks.import_destia_street_maintenance_history_
+Imports street maintenance history from Destia. The importer should be run every 15 minutes. The history size can be set as positional argument in the task. The default is 10000 works for every unit, e.g., ["100"] value in positional arguments imports 100 works for every unit. A work contains the timestamp, point data and events.
 #### Autori(YIT), _street_maintenance.tasks.import_autori_street_maintenance_history_
 Imports street maintenance history from Auria(YIT). The importer should be run every 15 minutes. The history size can be set as positional argument in the task. The history size is in days, e.g., ["10"] would import the past 10 days. Note, the maximum size for the history size for Autori is 31.
 #### Kuntec, _street_maintenance.tasks.import_kuntec_street_maintenance_history_
