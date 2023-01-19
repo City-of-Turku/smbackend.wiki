@@ -45,6 +45,7 @@ The results of the task can be monitored under the results.
 * Outdoor trails
 * Traffic signs
 * Permits
+* Outdoor gym devices
 * IoT-data
 
 **Note** If the database is empty, all the tasks should be created and then run manually in the listed order to populate the database. The tasks are then continuously run according to how they are scheduled.
@@ -252,6 +253,9 @@ Imports following permits:
 * ExcavationPermit
 * FencePermit
 * PlacementPermit
+
+### Outdoor gym devices, _mobility_data.tasks.import_outdoor_gym_devices_
+The data is "imported" from the services.units model. The ID of the Unit is stored to the mobile_unit row.
 ### IoT-Data, _iot.tasks.import_iot_data_
 Create a task for every IoT data source. The scheduling depends on how often the source data is updated and what is reasonable to keep the data up to date. Every task needs the three letter name of the IoT data source to be added to the arguments.
 e.g. we add a IoT-data source with the three letter name R24. Note the quotes surrounding the name(R24).
