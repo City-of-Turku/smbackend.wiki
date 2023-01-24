@@ -224,6 +224,9 @@ Imports street maintenance history from Destia. The importer should be run every
 Imports street maintenance history from YIT. The importer should be run every 15 minutes. The history size can be set as positional argument in the task. The history size is in days, e.g., ["10"] would import the past 10 days. Note, the maximum size for the history size for YIT is 31.
 #### Kuntec, _street_maintenance.tasks.import_kuntec_street_maintenance_history_
 Imports street maintencance history from Kuntec. The importer should be run every 15 minutes. The history size can be set as positional argument in the task. The history size is in days, e.g., ["10"] would import the past 10 days. Note, the maximum size for the history size for Kuntec is 31.
+#### Delete street maintenance history, _street_maintenance.tasks.delete_street_maintenance_history_
+This task can be used to delete street maintenance history for a provider. The name of the provider must be given as argument, e.g, ["DESTIA"].
+
 ### Paavonpolkus, _mobility_data.tasks.import_paavonpolkus_
 The data should be imported if changed, otherwise once a year. 
 
