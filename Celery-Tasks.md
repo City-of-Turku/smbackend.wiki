@@ -47,6 +47,7 @@ The results of the task can be monitored under the results.
 * Permits
 * Outdoor gym devices
 * Föli stops
+* Föli parkandride stops
 * IoT-data
 
 **Note** If the database is empty, all the tasks should be created and then run manually in the listed order to populate the database. The tasks are then continuously run according to how they are scheduled.
@@ -262,7 +263,8 @@ Imports following permits:
 The data is "imported" from the services.units model. The ID of the Unit is stored to the mobile_unit row.
 ### Föli stops, _mobility_data.tasks.import_foli_stops_
 Imports the Föli stops. 
-
+### Föli park and ride stops, _mobility_data.tasks.import_foli_parkandride_stops_
+Import the park and ride stops for bikes and cars. 
 ### IoT-Data, _iot.tasks.import_iot_data_
 Create a task for every IoT data source. The scheduling depends on how often the source data is updated and what is reasonable to keep the data up to date. Every task needs the three letter name of the IoT data source to be added to the arguments.
 e.g. we add a IoT-data source with the three letter name R24. Note the quotes surrounding the name(R24).
