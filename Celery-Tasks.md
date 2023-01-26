@@ -215,6 +215,9 @@ Currently is set to import:
 * Slipways in Southwest Finland
 * Ferry routes in Southwest Finland
 * Fishing spots in Southwest Finland
+* Common ferry routes(yhteysalusreitti) in Southwest Finland
+* Ferry docks in Southwest Finland
+
 ### Street maintenance history
 
 #### Infraroad, _street_maintenance.tasks.import_infraroad_street_maintenance_history_
