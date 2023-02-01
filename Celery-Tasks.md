@@ -220,6 +220,7 @@ Currently is set to import:
 * Fishing spots in Southwest Finland
 * Common ferry routes(yhteysalusreitti) in Southwest Finland
 * Ferry docks in Southwest Finland
+* Bus stop Southwest Finland
 
 ### Street maintenance history
 
