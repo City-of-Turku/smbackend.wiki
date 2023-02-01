@@ -155,8 +155,8 @@ Lam counter.
 
 ### Importing all mobility datas.
 
-#### To services list, _smbackend_turku.tasks.import_mobility_data_
-Imports all mobility data sources to the services list.
+#### To services list, smbackend_turku.tasks.import_external_sources_
+Imports all external sources, i.e., mobility data sources to the services list.
 #### To mobility view, _mobility_data.tasks.import_mobility_data_
 Imports all mobility data source to the mobility view.
 
