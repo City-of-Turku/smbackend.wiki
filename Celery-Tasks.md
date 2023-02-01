@@ -50,6 +50,7 @@ The results of the task can be monitored under the results.
 * Föli parkandride stops
 * Barbecue places
 * Parking machines
+* Playgrounds
 * IoT-data
 
 **Note** If the database is empty, all the tasks should be created and then run manually in the listed order to populate the database. The tasks are then continuously run according to how they are scheduled.
@@ -277,6 +278,9 @@ Task can be set to be run once a month.
 ### Parking machines, _mobility_data.tasks.import_parking_machines_
 The importer imports from a static GEJSON file, so the importer should be run every time the data changes. The data can be updated by modifying the
 DataSource table from the admin. 
+
+### Playgrounds, _mobility_data.tasks.import_playgrounds_
+Imports the playgrounds in the city of Turku, the importer can be run once a month.
 
 ### IoT-Data, _iot.tasks.import_iot_data_
 Create a task for every IoT data source. The scheduling depends on how often the source data is updated and what is reasonable to keep the data up to date. Every task needs the three letter name of the IoT data source to be added to the arguments.
