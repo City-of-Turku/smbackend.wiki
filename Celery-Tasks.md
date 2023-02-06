@@ -4,6 +4,8 @@ e.g. _smbackend_turku.tasks.import_mds_data_ is the register task name of the ta
 
 ![smbackend_turku.tasks.import_mds_data](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/task_registered.PNG) 
 
+
+
 ## Tasks
 
 ### About
@@ -13,7 +15,8 @@ To create a new task go to the admin page and create a new Periodic Task. It is 
 
 The results of the task can be monitored under the results.   
 ![Task results](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/celery_results.PNG)
-
+### Notifications of failed tasks.
+Email notifications are sent to users that are in group 'CeleryAdmin'. The name of the group can be configured in settings.py with the variable 'CELERY_ADMIN_GROUP'. Note, the group must be created in the django admin and added to the users. 
 
 ### List of tasks to set up
 #### MDS-data, addresses, counter data etc...
