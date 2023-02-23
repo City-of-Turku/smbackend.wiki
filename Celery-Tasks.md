@@ -225,8 +225,25 @@ Currently is set to import:
 * Ferry docks in Southwest Finland
 * Bus stop Southwest Finland
 
-### Street maintenance history
+### Street maintenance history, _street_maintenance.tasks.import_street_maintenance_history_
+All street maintenance history is imported via the same importer. The importer should be run every 15 minutes.
+There are four providers:
+* Destia
+* Infraroad
+* Kuntec
+* YIT
 
+The arguments are sent to the importer via kwargs as a dictionary(key value pair).
+The parameters(keys) are:
+* providers(mandatory), **list** of providers to import, e.g., {"providers": ["kuntec"]} or {"providers": ["infraroad", "destia"]}
+* history-size, number of days to fetch, e.g., {"providers": ["kuntec"], "history-size": 1}. Note the value is an integer and the max value is 31.
+* fetch-size, (only available for Destia and Infraroad), The number of works(point data with a timestamp and a events) to be fetched for every unit. e.g., {"providers": ["destia"], "fetch-size": 1000}. The default value is 10_000 and the value is of type int.
+
+Example of kwargs, imports providers destia and infraroad with history-size 1:
+ ![example of kwargs importing destia and infraroad with history-size 1.](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/street_maintenance_kwargs_example.PNG)
+
+Example 2 of kwargs, imports only provider kuntec.:
+![Example of kwargs, importing only one provider.](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/street_maintenance_kwargs_example_one_provider.PNG)
 #### Infraroad, _street_maintenance.tasks.import_infraroad_street_maintenance_history_
 Imports street maintenance history from Infraroad. The importer should be run every 15 minutes. The history size can be set as positional argument in the task. The default is 10000 works for every unit, e.g., ["100"] value in positional arguments imports 100 works for every unit. A work contains the timestamp, point data and events.
 #### Destia, _street_maintenance.tasks.import_destia_street_maintenance_history_
