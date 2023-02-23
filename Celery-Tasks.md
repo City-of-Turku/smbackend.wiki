@@ -244,14 +244,7 @@ Example of kwargs, imports providers destia and infraroad with history-size 1:
 
 Example 2 of kwargs, imports only provider kuntec.:
 ![Example of kwargs, importing only one provider.](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/street_maintenance_kwargs_example_one_provider.PNG)
-#### Infraroad, _street_maintenance.tasks.import_infraroad_street_maintenance_history_
-Imports street maintenance history from Infraroad. The importer should be run every 15 minutes. The history size can be set as positional argument in the task. The default is 10000 works for every unit, e.g., ["100"] value in positional arguments imports 100 works for every unit. A work contains the timestamp, point data and events.
-#### Destia, _street_maintenance.tasks.import_destia_street_maintenance_history_
-Imports street maintenance history from Destia. The importer should be run every 15 minutes. The history size can be set as positional argument in the task. The default is 10000 works for every unit, e.g., ["100"] value in positional arguments imports 100 works for every unit. A work contains the timestamp, point data and events.
-#### YIT, _street_maintenance.tasks.import_yit_street_maintenance_history_
-Imports street maintenance history from YIT. The importer should be run every 15 minutes. The history size can be set as positional argument in the task. The history size is in days, e.g., ["10"] would import the past 10 days. Note, the maximum size for the history size for YIT is 31.
-#### Kuntec, _street_maintenance.tasks.import_kuntec_street_maintenance_history_
-Imports street maintencance history from Kuntec. The importer should be run every 15 minutes. The history size can be set as positional argument in the task. The history size is in days, e.g., ["10"] would import the past 10 days. Note, the maximum size for the history size for Kuntec is 31.
+
 #### Delete street maintenance history, _street_maintenance.tasks.delete_street_maintenance_history_
 This task can be used to delete street maintenance history for a provider. The name of the provider must be given as argument, e.g, ["DESTIA"].
 
