@@ -245,7 +245,7 @@ Example of kwargs, imports providers destia and infraroad with history-size 1:
 Example 2 of kwargs, imports only provider kuntec.:
 ![Example of kwargs, importing only one provider.](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/street_maintenance_kwargs_example_one_provider.PNG)
 
-**Note**, only the MaintenanceWorks and MaintenanceUnits for the given provider from the latest import are stored and the rest are deleted. The GeometryHistry is generated only if more than one MaintenanceWork is created.
+**Note**, only the MaintenanceWorks and MaintenanceUnits for the given provider from the latest import are stored and the rest are deleted. The GeometryHistory is generated only if more than one MaintenanceWork is created.
 
 
 #### Delete street maintenance history, _street_maintenance.tasks.delete_street_maintenance_history_
