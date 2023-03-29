@@ -54,6 +54,7 @@ Email notifications are sent to users that are in group 'CeleryAdmin'. The name 
 * Barbecue places
 * Parking machines
 * Playgrounds
+* Over and underpasses
 * IoT-data
 
 **Note** If the database is empty, all the tasks should be created and then run manually in the listed order to populate the database. The tasks are then continuously run according to how they are scheduled.
@@ -298,6 +299,9 @@ DataSource table from the admin.
 
 ### Playgrounds, _mobility_data.tasks.import_playgrounds_
 Imports the playgrounds in the city of Turku, the importer can be run once a month.
+
+### Over and underpasses, _mobility_data.tasks.import_under_and_overpasses_
+Imports both under and overpasses from Väylävirasto. The importer could be run every month.
 
 ### IoT-Data, _iot.tasks.import_iot_data_
 Create a task for every IoT data source. The scheduling depends on how often the source data is updated and what is reasonable to keep the data up to date. Every task needs the three letter name of the IoT data source to be added to the arguments.
