@@ -146,6 +146,10 @@ There are three different registered tasks for address importing and the they sh
 
 
 ### Counter data
+
+#### Telraam to csv, _eco_counter.tasks.import_telraam_to_csv_
+Telraam data is imported from a csv file that is populated with the _eco_counter.tasks.import_telraam_to_csv_ importer. The importer should be run every hour.
+
 #### Initial, _eco_counter.tasks.initial_import_counter_data_
 Before starting hourly imports, a one-off task must be run, this can be done manually. The task can also be used afterwards, if the hourly importer for some reason gets stuck etc. The task should be configured as a One-off Task. The task requires the counter(s) to be initialized as arguments.
 The counters are EC(Eco Counter), TC(Traffic Counter) and LC(Lam Counter). e.g., of arguments ["EC","TC"] would initialize and import the data for
@@ -153,10 +157,10 @@ the Eco Counter and the Lam Counter.
 
 
 #### Incremental, _eco_counter.tasks.import_counter_data_
-The Interval Schedule should be set every hour for Eco-Counter(EC) and Traffic-Counter(TC) and daily for LAM-Counter(LC) as the data gets updated on a daily basis.
+The Interval Schedule should be set every hour for Eco-Counter(EC), Traffic-Counter(TC), Telraam-Counter(TR) and daily for LAM-Counter(LC) as the data gets updated on a daily basis.
 ![every hour](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/every_hour.PNG)
-The counter(s) to be imported must be set as arguments, e.g., ["TC","EC", "LC"] would import all counters, i.e., Eco Counter, Traffic Counter and
-Lam counter.
+The counter(s) to be imported must be set as arguments, e.g., ["TC","EC", "LC", "TR"] would import all counters, i.e., Eco Counter, Traffic Counter,
+Lam counter and Telraam counter.
 
 ### Importing all mobility datas.
 
