@@ -148,7 +148,7 @@ There are three different registered tasks for address importing and the they sh
 ### Counter data
 
 #### Telraam to csv, _eco_counter.tasks.import_telraam_to_csv_
-Telraam data is imported from a csv file that is populated with the _eco_counter.tasks.import_telraam_to_csv_ importer. The importer should be run every hour.
+Telraam data is imported from a csv file that is populated with the _eco_counter.tasks.import_telraam_to_csv_ importer. The importer should be run every hour. Note, the importer runs hourly and populates daily CSV files. If the importer fails for a day zero(0) data will be populated. It is possible to start the importer with a from_date argument, e.g., ["--date", "2023-06-05"]. The date is in YYYY-MM-DD format and the date cannot be more than three months in the past, which is the maximum length of history the Telraam API supports.
 
 #### Initial, _eco_counter.tasks.initial_import_counter_data_
 Before starting hourly imports, a one-off task must be run, this can be done manually. The task can also be used afterwards, if the hourly importer for some reason gets stuck etc. The task should be configured as a One-off Task. The task requires the counter(s) to be initialized as arguments.
