@@ -309,8 +309,8 @@ Imports the playgrounds in the city of Turku, the importer can be run once a mon
 Imports both under and overpasses from Väylävirasto. The importer could be run every month.
 
 ### Air monitoring data
-To initially import data run task: _air_monitoring.tasks.initial_import_with_station_air_monitoring_data_.
-To initially import data without deleting the stations run task: _air_monitoring.tasks.initial_import_air_monitoring_data_.
+Import initial data and station with the task: _air_monitoring.tasks.initial_import_with_station_air_monitoring_data_.
+To import initial data without deleting/importing the stations run task: _air_monitoring.tasks.initial_import_air_monitoring_data_.
 After the initial import the data should be imported every hour with the incremental task _air_monitoring.tasks.incremental_import_air_monitoring_data_.
 To delete all the data (also station) run task: _air_monitoring.tasks.delete_all_air_monitoring_data_.
 
