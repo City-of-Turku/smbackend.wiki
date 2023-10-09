@@ -162,7 +162,8 @@ The Interval Schedule should be set every hour for Eco-Counter(EC), Traffic-Coun
 ![every hour](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/every_hour.PNG)
 The counter(s) to be imported must be set as arguments, e.g., ["TC","EC", "LC", "TR"] would import all counters, i.e., Eco Counter, Traffic Counter,
 Lam counter and Telraam counter.
-
+### Delete counter data, _eco_counter.tasks.delete_counter_data_
+Task can be used to delete specific counter datas. The counter is set as argument, e.g.,["LC"] would delete Lam Counter datas.
 ### Importing all mobility datas.
 
 #### To services list, smbackend_turku.tasks.import_external_sources_
