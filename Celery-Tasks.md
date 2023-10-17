@@ -55,7 +55,7 @@ Email notifications are sent to users that are in group 'CeleryAdmin'. The name 
 * Parking machines
 * Playgrounds
 * Over and underpasses
-* Air monitoring data
+* Environment data
 * IoT-data
 
 **Note** If the database is empty, all the tasks should be created and then run manually in the listed order to populate the database. The tasks are then continuously run according to how they are scheduled.
@@ -309,11 +309,12 @@ Imports the playgrounds in the city of Turku, the importer can be run once a mon
 ### Over and underpasses, _mobility_data.tasks.import_under_and_overpasses_
 Imports both under and overpasses from Väylävirasto. The importer could be run every month.
 
-### Air monitoring data
-Import initial data and station with the task: _air_monitoring.tasks.initial_import_data_with_stations_.
-To import initial data without deleting/importing the stations run task: _air_monitoring.tasks.initial_import_data_.
-After the initial import the data should be imported every hour with the incremental task _air_monitoring.tasks.incremental_import_data_.
-To delete all the data (also station) run task: _air_monitoring.tasks.delete_all_air_monitoring_data_.
+### Environment data
+Imports AQ (Air Quality) and WO (Weather Observation) history.
+Import initial data and station with the task: _environment_data.tasks.initial_import_with_stations_.
+To import initial data without deleting/importing the stations run task: _environment_data.tasks.initial_import_.
+After the initial import the data should be imported every hour with the incremental task: _environment_data.tasks.incremental_import_.
+To delete all the data (also station) run task: _environment_data.tasks.delete_all_data_.
 
 ### IoT-Data, _iot.tasks.import_iot_data_
 Create a task for every IoT data source. The scheduling depends on how often the source data is updated and what is reasonable to keep the data up to date. Every task needs the three letter name of the IoT data source to be added to the arguments.
