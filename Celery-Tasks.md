@@ -314,7 +314,7 @@ Imports AQ (Air Quality) and WO (Weather Observation) history.
 Import initial data and station with the task: _environment_data.tasks.initial_import_with_stations_.
 To import initial data without deleting/importing the stations run task: _environment_data.tasks.initial_import_.
 After the initial import the data should be imported every hour with the incremental task: _environment_data.tasks.incremental_import_.
-The importer task takes the data type as argument, e.g., to import Air Quality data the argument is ["AQ"] and for Weather Observations the argument is ["WO"].
+The importer task takes the data type as **positional argument**, e.g., to import Air Quality data the positional argument is ["AQ"] and for Weather Observations the positional argument is ["WO"].
 To delete all the data (also stations) run task: _environment_data.tasks.delete_all_data_.
 
 ### IoT-Data, _iot.tasks.import_iot_data_
