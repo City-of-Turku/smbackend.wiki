@@ -5,7 +5,6 @@ e.g. _smbackend_turku.tasks.import_mds_data_ is the register task name of the ta
 ![smbackend_turku.tasks.import_mds_data](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/task_registered.PNG) 
 
 
-
 ## Tasks
 
 ### About
@@ -55,6 +54,7 @@ Email notifications are sent to users that are in group 'CeleryAdmin'. The name 
 * Parking machines
 * Playgrounds
 * Over and underpasses
+* School and kindergarten accessibility areas
 * Environment data
 * IoT-data
 
@@ -127,7 +127,7 @@ Imports:
 * Zip code areas
 * Finnish school districts
 * Swedish lower comprehensive school districts 
-* Swedish  upper comprehensive school districts
+* Swedish upper comprehensive school districts
 
 ### Addresses
 Addresses should be imported ~3-4 times in a year. 
@@ -309,6 +309,9 @@ Imports the playgrounds in the city of Turku, the importer can be run once a mon
 ### Over and underpasses, _mobility_data.tasks.import_under_and_overpasses_
 Imports both under and overpasses from Väylävirasto. The importer could be run every month.
 
+### School and kindergarten accessibility areas, _mobility_data.tasks.import_school_and_kindergarten_accessibility_areas_
+Imports school and kindergarten accessibility areas. The importer should be run every time the data has changed(yearly?).
+ 
 ### Environment data
 Imports AQ (Air Quality) and WO (Weather Observation) history.
 Import initial data and station with the task: _environment_data.tasks.initial_import_with_stations_.
