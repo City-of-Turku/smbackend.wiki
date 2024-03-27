@@ -324,7 +324,7 @@ To delete all the data (also stations) run task: _environment_data.tasks.delete_
 ### Exceptional situations
 #### Traffic announcements, _exceptional_situations.tasks.import_traffic_situations_
 Imports road works and traffic announcements in Southwest Finland from digitraffic.fi, the importer should be run once a hour.
-#### Delete inactive announcements, _exceptional_situations_
+#### Delete inactive announcements, _exceptional_situations.tasks.delete_inactive_situations_
 The task can be used to delete inactive situations, deletes also the related announcements and locations. Todo, should this task be scheduled in the future?
 ### IoT-Data, _iot.tasks.import_iot_data_
 Create a task for every IoT data source. The scheduling depends on how often the source data is updated and what is reasonable to keep the data up to date. Every task needs the three letter name of the IoT data source to be added to the arguments.
