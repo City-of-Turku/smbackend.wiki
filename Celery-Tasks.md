@@ -56,6 +56,7 @@ Email notifications are sent to users that are in group 'CeleryAdmin'. The name 
 * Over and underpasses
 * School and kindergarten accessibility areas
 * Environment data
+* Exceptional situations
 * IoT-data
 
 **Note** If the database is empty, all the tasks should be created and then run manually in the listed order to populate the database. The tasks are then continuously run according to how they are scheduled.
@@ -320,6 +321,11 @@ After the initial import the data should be imported every hour with the increme
 The importer task takes the data type as **positional argument**, e.g., to import Air Quality data the positional argument is ["AQ"] and for Weather Observations the positional argument is ["WO"]. The incremental tasks should be run every hour.
 To delete all the data (also stations) run task: _environment_data.tasks.delete_all_data_.
 
+### Exceptional situations
+#### Traffic announcements, _exceptional_situations.tasks.import_traffic_situations_
+Imports road works and traffic announcements in Southwest Finland from digitraffic.fi, the importer should be run once a hour.
+#### Delete inactive announcements, _exceptional_situations_
+The task can be used to delete inactive situations, deletes also the related announcements and locations. Todo, should this task be scheduled in the future?
 ### IoT-Data, _iot.tasks.import_iot_data_
 Create a task for every IoT data source. The scheduling depends on how often the source data is updated and what is reasonable to keep the data up to date. Every task needs the three letter name of the IoT data source to be added to the arguments.
 e.g. we add a IoT-data source with the three letter name R24. Note the quotes surrounding the name(R24).
