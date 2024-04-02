@@ -57,6 +57,7 @@ Email notifications are sent to users that are in group 'CeleryAdmin'. The name 
 * School and kindergarten accessibility areas
 * Environment data
 * Exceptional situations
+* Street area information
 * IoT-data
 
 **Note** If the database is empty, all the tasks should be created and then run manually in the listed order to populate the database. The tasks are then continuously run according to how they are scheduled.
@@ -326,6 +327,10 @@ To delete all the data (also stations) run task: _environment_data.tasks.delete_
 Imports road works and traffic announcements in Southwest Finland from digitraffic.fi, the importer should be run once a hour.
 #### Delete inactive announcements, _exceptional_situations.tasks.delete_inactive_situations_
 The task can be used to delete inactive situations, deletes also the related announcements and locations. Todo, should this task be scheduled in the future?
+
+### Street area information, _mobility_data.tasks.import_street_area_information_
+Imports information (owner, street maintenance class etc..). The importer should be run once a month. 
+
 ### IoT-Data, _iot.tasks.import_iot_data_
 Create a task for every IoT data source. The scheduling depends on how often the source data is updated and what is reasonable to keep the data up to date. Every task needs the three letter name of the IoT data source to be added to the arguments.
 e.g. we add a IoT-data source with the three letter name R24. Note the quotes surrounding the name(R24).
