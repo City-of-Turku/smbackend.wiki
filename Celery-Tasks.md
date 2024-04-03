@@ -325,6 +325,9 @@ To delete all the data (also stations) run task: _environment_data.tasks.delete_
 ### Exceptional situations
 #### Traffic announcements, _exceptional_situations.tasks.import_traffic_situations_
 Imports road works and traffic announcements in Southwest Finland from digitraffic.fi, the importer should be run once a hour.
+#### Excavation permits, _exceptional_situations.tasks.import_excavation_permits_
+Imports excavation permits in Turku area. The importer task should be run once a day.
+
 #### Delete inactive announcements, _exceptional_situations.tasks.delete_inactive_situations_
 The task can be used to delete inactive situations, deletes also the related announcements and locations. Todo, should this task be scheduled in the future?
 
