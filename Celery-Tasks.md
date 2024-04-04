@@ -50,7 +50,7 @@ Email notifications are sent to users that are in group 'CeleryAdmin'. The name 
 * Outdoor gym devices
 * Föli stops
 * Föli parkandride stops
-* Barbecue places
+* Outdoor places
 * Parking machines
 * Playgrounds
 * Over and underpasses
@@ -298,8 +298,11 @@ Imports the Föli stops.
 ### Föli park and ride stops, _mobility_data.tasks.import_foli_parkandride_stops_
 Import the park and ride stops for bikes and cars.
 
-### Barbecue places, _mobility_data.tasks.import_barbecue_places_
-Task can be set to be run once a month.
+### Outdoor places, _mobility_data.tasks.import_outdoor_places_
+Imports:
+* Barbecue places
+* Lean-tos
+The task can be set to be run once a month.
 
 ### Parking machines, _mobility_data.tasks.import_parking_machines_
 The importer imports from a static GEJSON file, so the importer should be run every time the data changes. The data can be updated by modifying the
