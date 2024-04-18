@@ -154,10 +154,12 @@ There are three different registered tasks for address importing and the they sh
 Telraam data is imported from a csv file that is populated with the _eco_counter.tasks.import_telraam_to_csv_ importer. The importer should be run every hour. Note, the importer runs hourly and populates daily CSV files. If the importer fails for a day zero(0) data will be populated. It is possible to start the importer with a from date argument, e.g., ["--from-date", "2023-06-05"]. The date is in YYYY-MM-DD format and the date cannot be more than three months in the past, which is the maximum length of history the Telraam API supports.
 
 #### Initial, _eco_counter.tasks.initial_import_counter_data_
-Before starting hourly imports, a one-off task must be run, this can be done manually. The task can also be used afterwards, if the hourly importer for some reason gets stuck etc. The task should be configured as a One-off Task. The task requires the counter(s) to be initialized as arguments.
+Before starting hourly imports, this one-off task must be run, this can be done manually. The task can also be used afterwards, if the hourly importer for some reason gets stuck etc. The task should be configured as a One-off Task. The task requires the counter(s) to be initialized as arguments.
 The counters are EC(Eco Counter), TC(Traffic Counter) and LC(Lam Counter). e.g., of arguments ["EC","TC"] would initialize and import the data for
 the Eco Counter and the Lam Counter.
 
+#### Force initial, _eco_counter.tasks.force_initial_import_counter_data_
+Same as the task above, except for that it discards the check if data is available. 
 
 #### Incremental, _eco_counter.tasks.import_counter_data_
 The Interval Schedule should be set every hour for Eco-Counter(EC), Traffic-Counter(TC), Telraam-Counter(TR) and daily for LAM-Counter(LC) as the data gets updated on a daily basis.
