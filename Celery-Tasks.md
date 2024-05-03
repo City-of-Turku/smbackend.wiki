@@ -58,6 +58,7 @@ Email notifications are sent to users that are in group 'CeleryAdmin'. The name 
 * Environment data
 * Exceptional situations
 * Street area information
+* Parking garages
 * IoT-data
 
 **Note** If the database is empty, all the tasks should be created and then run manually in the listed order to populate the database. The tasks are then continuously run according to how they are scheduled.
@@ -338,6 +339,9 @@ The task can be used to delete inactive situations, deletes also the related ann
 
 ### Street area information, _mobility_data.tasks.import_street_area_information_
 Imports information (owner, street maintenance class etc..). The importer should be run once a month. 
+
+### Parking garages, _mobility_data.tasks.import_parking_garages_
+As the source data is a static CSV file, the importer should be run when the source data is updated. 
 
 ### IoT-Data, _iot.tasks.import_iot_data_
 Create a task for every IoT data source. The scheduling depends on how often the source data is updated and what is reasonable to keep the data up to date. Every task needs the three letter name of the IoT data source to be added to the arguments.
