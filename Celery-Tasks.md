@@ -87,7 +87,7 @@ After the Task has finished, the result can be found under task results.
 
 ### Index Search Columns, _smbackend_turku.tasks.import_index_search_columns_ 
 Configure the task as one-off task and run it manually when needed. This task indexes the search columns and must be run after the first time the registered task _smbackend_turku.tasks.import_mds_data_ is run. It can also be used if the search columns needs to be indexed for some reason.
-The search uses the search columns when searching data, if they are empty or outdated the search results will be faulty, most of the importers updates the search columns automatically.
+The search uses the search columns when searching data, if they are empty or outdated the search results will be faulty, most of the importers updates the search columns automatically. To hyphenate all addresses add the positional argument "--hyphenate_all_addresses".
 
 ### Separately importing MDS data, _smbackend_turku.tasks.turku_services_import_
 It is possible to separately import MDS entities, the entities names are: services, accessibility, units.
