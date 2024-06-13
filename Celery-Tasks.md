@@ -25,6 +25,9 @@ Email notifications are sent to users that are in group 'CeleryAdmin'. The name 
 * Addresses
 * Divisions
 * Counter data
+* Environment data
+* Exceptional situations
+
 #### Mobility data
 **Note** it is possible to import all mobility data sources with one task, [see](Celery-Tasks#importing-all-mobility-datas).
 * Culture routes
@@ -55,8 +58,6 @@ Email notifications are sent to users that are in group 'CeleryAdmin'. The name 
 * Playgrounds
 * Over and underpasses
 * School and kindergarten accessibility areas
-* Environment data
-* Exceptional situations
 * Street area information
 * Parking garages
 * IoT-data
@@ -169,6 +170,25 @@ The counter(s) to be imported must be set as arguments, e.g., ["TC","EC", "LC", 
 Lam counter and Telraam counter.
 ### Delete counter data, _eco_counter.tasks.delete_counter_data_
 Task can be used to delete specific counter datas. The counter is set as argument, e.g.,["LC"] would delete Lam Counter datas.
+
+### Environment data
+Imports AQ (Air Quality) and WO (Weather Observation) history.
+Import initial data and station with the task: _environment_data.tasks.initial_import_with_stations_.
+To import initial data without deleting/importing the stations run task: _environment_data.tasks.initial_import_.
+After the initial import the data should be imported every hour with the incremental task: _environment_data.tasks.incremental_import_.
+The importer task takes the data type as **positional argument**, e.g., to import Air Quality data the positional argument is ["AQ"] and for Weather Observations the positional argument is ["WO"]. The incremental tasks should be run every hour.
+To delete all the data (also stations) run task: _environment_data.tasks.delete_all_data_.
+
+### Exceptional situations
+#### Traffic announcements, _exceptional_situations.tasks.import_traffic_situations_
+Imports road works and traffic announcements in Southwest Finland from digitraffic.fi, the importer should be run once a hour.
+#### Excavation permits, _exceptional_situations.tasks.import_excavation_permits_
+Imports excavation permits in Turku area. The importer task should be run once a day.
+
+#### Delete inactive announcements, _exceptional_situations.tasks.delete_inactive_situations_
+The task can be used to delete inactive situations, deletes also the related announcements and locations. Todo, should this task be scheduled in the future?
+
+
 ### Importing all mobility datas.
 
 #### To services list, smbackend_turku.tasks.import_external_sources_
@@ -319,23 +339,6 @@ Imports both under and overpasses from Väylävirasto. The importer could be run
 
 ### School and kindergarten accessibility areas, _mobility_data.tasks.import_school_and_kindergarten_accessibility_areas_
 Imports school and kindergarten accessibility areas. The importer should be run every time the data has changed(yearly?).
- 
-### Environment data
-Imports AQ (Air Quality) and WO (Weather Observation) history.
-Import initial data and station with the task: _environment_data.tasks.initial_import_with_stations_.
-To import initial data without deleting/importing the stations run task: _environment_data.tasks.initial_import_.
-After the initial import the data should be imported every hour with the incremental task: _environment_data.tasks.incremental_import_.
-The importer task takes the data type as **positional argument**, e.g., to import Air Quality data the positional argument is ["AQ"] and for Weather Observations the positional argument is ["WO"]. The incremental tasks should be run every hour.
-To delete all the data (also stations) run task: _environment_data.tasks.delete_all_data_.
-
-### Exceptional situations
-#### Traffic announcements, _exceptional_situations.tasks.import_traffic_situations_
-Imports road works and traffic announcements in Southwest Finland from digitraffic.fi, the importer should be run once a hour.
-#### Excavation permits, _exceptional_situations.tasks.import_excavation_permits_
-Imports excavation permits in Turku area. The importer task should be run once a day.
-
-#### Delete inactive announcements, _exceptional_situations.tasks.delete_inactive_situations_
-The task can be used to delete inactive situations, deletes also the related announcements and locations. Todo, should this task be scheduled in the future?
 
 ### Street area information, _mobility_data.tasks.import_street_area_information_
 Imports information (owner, street maintenance class etc..). The importer should be run once a month. 
