@@ -30,6 +30,7 @@ Email notifications are sent to users that are in group 'CeleryAdmin'. The name 
 
 #### Mobility data
 **Note** it is possible to import all mobility data sources with one task, [see](Celery-Tasks#importing-all-mobility-datas).
+* Index mobility data search columns
 * Culture routes
 * Bicycle stands
 * Payment zones
@@ -187,6 +188,8 @@ Imports excavation permits in Turku area. The importer task should be run once a
 
 #### Delete inactive announcements, _exceptional_situations.tasks.delete_inactive_situations_
 The task can be used to delete inactive situations, deletes also the related announcements and locations. Todo, should this task be scheduled in the future?
+### Index mobility data Search Columns, _mobility_data.tasks.index_mobility_data_search_columns_
+Configure the task as one-off task and run it manually when needed. This task indexes the search columns for mobility data tables and must be run after the mobility data search is taken into use. It can also be used if the search columns needs to be indexed for some reason.The search uses the search columns when searching data, if they are empty or outdated the search results will be faulty, most of the importers updates the search columns automatically.
 
 
 ### Importing all mobility datas.
