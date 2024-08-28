@@ -353,6 +353,14 @@ As the source data is a static CSV file, the importer should be run when the sou
 Create a task for every IoT data source. The scheduling depends on how often the source data is updated and what is reasonable to keep the data up to date. Every task needs the three letter name of the IoT data source to be added to the arguments.
 e.g. we add a IoT-data source with the three letter name R24. Note the quotes surrounding the name(R24).
 
+# These data sources are currently in active use.
+* R24 (24Rent shared use cars). This is updated every hour.
+* CBI (information about city bike stations). This is updated every 30 minutes.
+* CBS (statistics of every city bike station). This is updated every 30 minutes.
+* FAA (flights that will arrive to Turku Airport). This is updated every hour.
+* FAD (flights that will depart from Turku Airport). This is updated every hour.
+* SDR (scooters by Ryde). This is updated every 30 minutes.
+
 ![arguments](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/args_example.PNG)
 
 ## Deleting mobility data, _mobility_data.tasks.delete_mobility_data_
