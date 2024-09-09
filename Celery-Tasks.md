@@ -350,18 +350,21 @@ Imports information (owner, street maintenance class etc..). The importer should
 As the source data is a static CSV file, the importer should be run when the source data is updated. 
 
 ### IoT-Data, _iot.tasks.import_iot_data_
-Create a task for every IoT data source. The scheduling depends on how often the source data is updated and what is reasonable to keep the data up to date. Every task needs the three letter name of the IoT data source to be added to the arguments.
-e.g. we add a IoT-data source with the three letter name R24. Note the quotes surrounding the name(R24).
+Create a task for every IoT data source. The scheduling depends on how often the source data is updated and what is reasonable to keep the data up to date. Every task needs the three letter name of the IoT data source to be added to the arguments. [See](https://github.com/City-of-Turku/smbackend/wiki/Data-Sources), creating IoT data sources.   
 
+e.g., to add a IoT data source with the three letter name R24. Note the quotes surrounding the name(R24).
 ![arguments](https://github.com/City-of-Turku/smbackend/blob/develop/wiki_images/args_example.PNG)
 
 #### These data sources are currently in active use.
+Note, the type_name, e.g., R24 must not change, as they are hard coded in the front end.
 * R24 (24Rent shared use cars). This is updated every hour.
 * CBI (information about city bike stations). This is updated every 30 minutes.
 * CBS (statistics of every city bike station). This is updated every 30 minutes.
 * FAA (flights that will arrive to Turku Airport). This is updated every hour.
 * FAD (flights that will depart from Turku Airport). This is updated every hour.
 * SDR (scooters by Ryde). This is updated every 30 minutes.
+* SDV (scooters by Voi).
+* SDT (scooters by Tier).
 
 ## Deleting mobility data, _mobility_data.tasks.delete_mobility_data_
 Whit this task it is possible to delete mobility units for given content types. Give content type name as argument e.g., ["PaavonPolku"], would delete all the mobile units that are 'Paavonpolku' content type. It is also possible to give many content types as argument e.g., ["PaavonPolku", "FitnessTrail"].
