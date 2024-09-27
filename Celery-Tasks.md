@@ -27,6 +27,7 @@ Email notifications are sent to users that are in group 'CeleryAdmin'. The name 
 * Counter data
 * Environment data
 * Exceptional situations
+* Unit maintenance
 
 #### Mobility data
 **Note** it is possible to import all mobility data sources with one task, [see](Celery-Tasks#importing-all-mobility-datas).
@@ -191,6 +192,13 @@ The task can be used to delete inactive situations, deletes also the related ann
 ### Index mobility data Search Columns, _mobility_data.tasks.index_mobility_data_search_columns_
 Configure the task as one-off task and run it manually when needed. This task indexes the search columns for mobility data tables and must be run after the mobility data search is taken into use. It can also be used if the search columns needs to be indexed for some reason.The search uses the search columns when searching data, if they are empty or outdated the search results will be faulty, most of the importers updates the search columns automatically.
 
+### Unit maintenance
+
+#### Ski trails, _maintenance.tasks.import_ski_trails_
+Before importing ski trail maintenance history the ski trails must be imported. The ski trails must also be imported if there are changes in the source data. The task can be set as a one-off task.
+
+#### Ski trails maintenance history, _maintenance.tasks.import_ski_trails_maintenance_history_
+Imports the maintenance history of ski trails, the importer should be set to run every 15minutes.
 
 ### Importing all mobility datas.
 
@@ -260,7 +268,7 @@ Currently is set to import:
 * Ferry docks in Southwest Finland
 * Bus stop Southwest Finland
 
-### Street maintenance history, _street_maintenance.tasks.import_street_maintenance_history_
+### Street maintenance history, _maintenance.tasks.import_street_maintenance_history_
 All street maintenance history is imported via the same importer. The importer should be run every 15 minutes.
 There are four providers:
 * Destia
@@ -283,7 +291,7 @@ Example 2 of kwargs, imports only provider kuntec.:
 **Note**, only the MaintenanceWorks and MaintenanceUnits for the given provider from the latest import are stored and the rest are deleted. The GeometryHistory is generated only if more than one MaintenanceWork is created.
 
 
-#### Delete street maintenance history, _street_maintenance.tasks.delete_street_maintenance_history_
+#### Delete street maintenance history, _maintenance.tasks.delete_street_maintenance_history_
 This task can be used to delete street maintenance history for a provider. The name of the provider must be given as argument, e.g, ["DESTIA"].
 
 ### Paavonpolkus, _mobility_data.tasks.import_paavonpolkus_
