@@ -27,7 +27,7 @@ Email notifications are sent to users that are in group 'CeleryAdmin'. The name 
 * Counter data
 * Environment data
 * Exceptional situations
-* Unit maintenance
+* Unit maintenance(ski trail and ice track maintenance history)
 
 #### Mobility data
 **Note** it is possible to import all mobility data sources with one task, [see](Celery-Tasks#importing-all-mobility-datas).
@@ -198,7 +198,10 @@ Configure the task as one-off task and run it manually when needed. This task in
 Before importing ski trail maintenance history the ski trails must be imported. The ski trails must also be imported if there are changes in the source data. The task can be set as a one-off task.
 
 #### Ski trails maintenance history, _maintenance.tasks.import_ski_trails_maintenance_history_
-Imports the maintenance history of ski trails, the importer should be set to run every 15minutes.
+Imports the maintenance history of ski trails, the importer should be set to run every 15 minutes.
+
+#### Ice tracks maintenance history, maintenance.tasks.import_ice_tracks_maintenance_history
+Imports the maintenance history of ice tracks, the import should be set to run every 15 minutes.
 
 ### Importing all mobility datas.
 
