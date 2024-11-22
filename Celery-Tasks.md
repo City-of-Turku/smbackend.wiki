@@ -62,6 +62,7 @@ Email notifications are sent to users that are in group 'CeleryAdmin'. The name 
 * School and kindergarten accessibility areas
 * Street area information
 * Parking garages
+* Voice activated crosswalks
 * IoT-data
 
 **Note** If the database is empty, all the tasks should be created and then run manually in the listed order to populate the database. The tasks are then continuously run according to how they are scheduled.
@@ -358,6 +359,9 @@ Imports school and kindergarten accessibility areas. The importer should be run 
 Imports information (owner, street maintenance class etc..). The importer should be run once a month. 
 
 ### Parking garages, _mobility_data.tasks.import_parking_garages_
+Importer should be run once a month.
+
+### Voice activated crosswalks, _mobility_data.tasks.import_voice_activated_crosswalks_
 As the source data is a static CSV file, the importer should be run when the source data is updated. 
 
 ### IoT-Data, _iot.tasks.import_iot_data_
