@@ -196,13 +196,13 @@ Configure the task as one-off task and run it manually when needed. This task in
 ### Unit maintenance
 
 #### Ski trails, _maintenance.tasks.import_ski_trails_
-Before importing ski trail maintenance history the ski trails must be imported. The ski trails must also be imported if there are changes in the source data. The task can be set as a one-off task.
+Before importing ski trail maintenance history the ski trails must be imported. The ski trails must also be imported if there are changes in the source data. The task can be set as a one-off task but is defined to run every 90 days. Running this may clear all of the ski trails off if they are not available anymore.
 
 #### Ski trails maintenance history, _maintenance.tasks.import_ski_trails_maintenance_history_
-Imports the maintenance history of ski trails, the importer should be set to run every 15 minutes.
+Imports the maintenance history of ski trails, the importer should be set to run every day to ensure the data keeps updating. The actual trigger for running this task is maintenance/trigger_import with SKI_TRAILS as target. Paikannuspalvelu will send a trigger import ping when the data is updated on their service.
 
 #### Ice tracks maintenance history, maintenance.tasks.import_ice_tracks_maintenance_history
-Imports the maintenance history of ice tracks, the import should be set to run every 15 minutes.
+Imports the maintenance history of ice tracks, the import should be set to run every day to ensure the data keeps updating. The actual trigger for running this task is maintenance/trigger_import with ICE_TRACK as target. Paikannuspalvelu will send a trigger import ping when the data is updated on their service.
 
 ### Importing all mobility datas.
 
